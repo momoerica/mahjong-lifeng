@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="88" viewBox="0 0 116 88" fill="none">
+  <defs>
+    <filter id="ds3" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.8" flood-color="#2D3E34" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <g filter="url(#ds3)">
+    <rect x="6" y="12" width="104" height="70" rx="10" fill="#90AD9D" stroke="#7E9B8B" stroke-width="1"/>
+    <rect x="6" y="8" width="104" height="69" rx="10" fill="#EBE3D4"/>
+    <rect x="7" y="5" width="102" height="67" rx="9" fill="#FBF7EE" stroke="#DED4C4" stroke-width="1"/>
+  </g>
+</svg>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>《麗風麻將》單機 H5 治癒系四川血戰到底</title>
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+<div id="app-shell">
+  <div id="stage">
+    <!-- ==================== LOBBY SCREEN ==================== -->
+    <section id="screen-lobby" class="screen active">
+      <div class="lobby-topbar">
+        <div class="profile-pill">
+          <img class="avt" id="lobby-avt" src="assets/handdrawn/avatars/AVT_01_01_shiba.png" alt="頭像" />
+          <div>
+            <div style="font-size:13px;font-weight:800;">阿柴（你）</div>
+            <div class="coins-row">
+              <img src="assets/handdrawn/icons/ICO_01_coin.png" alt="金幣" />
+              <span id="lobby-coins">5,000</span>
+              <button class="btn-relief" id="btn-relief" style="display:none;">領取每日補助 +2000</button>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="hud-icon-btn" id="lobby-btn-rules" title="規則說明">規則</button>
+          <button class="hud-icon-btn" id="lobby-btn-settings" title="設置">
+            <img src="assets/handdrawn/icons/ICO_04_settings.png" alt="設置" />
+          </button>
+        </div>
+      </div>
+
+      <div class="lobby-center">
+        <img class="lobby-logo" src="assets/handdrawn/ui/UI_01_logo.png" alt="麗風麻將" />
+        <div class="lobby-panel">
+          <div class="section-label">選擇麻將玩法（點擊切換可查看玩法講解）</div>
+          <div class="mode-cards">
+            <div class="mode-card selected" data-mode="sichuan">
+              <div class="m-title">四川血戰到底</div>
+              <div class="m-tag">108 張 · 換三張 / 定缺</div>
+            </div>
+            <div class="mode-card" data-mode="qq">
+              <div class="m-title">QQ 麻將</div>
+              <div class="m-tag">108 張 · 免定缺快節奏</div>
+            </div>
+            <div class="mode-card" data-mode="guangdong">
+              <div class="m-title">廣東推倒胡</div>
+              <div class="m-tag">136 張含字牌 · 買馬翻倍</div>
+            </div>
+          </div>
+
+          <div class="section-label">選擇對局難度與底分</div>
+          <div class="room-cards">
+            <div class="room-card selected" data-room="easy">
+              <div class="r-title">入門桌</div>
+              <div class="r-ai">初級萌新 AI</div>
+              <div class="r-base">底分 100</div>
+            </div>
+            <div class="room-card" data-room="medium">
+              <div class="r-title">休閒桌</div>
+              <div class="r-ai">中級向聽 AI</div>
+              <div class="r-base">底分 500</div>
+            </div>
+            <div class="room-card" data-room="hard">
+              <div class="r-title">茶館桌</div>
+              <div class="r-ai">高級防守 AI</div>
+              <div class="r-base">底分 2000</div>
+            </div>
+          </div>
+
+          <div class="lobby-opts">
+            <div class="opt-group" id="opt-swap-wrap">
+              <span>換三張</span>
+              <div class="pill-toggle" id="opt-swap">
+                <button class="active" data-val="1">開啟</button>
+                <button data-val="0">關閉</button>
+              </div>
+            </div>
+            <div class="opt-group">
+              <span>封頂倍數</span>
+              <div class="pill-toggle" id="opt-cap">
+                <button class="active" data-val="32">32 倍</button>
+                <button data-val="64">64 倍</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lobby-actions">
+            <button class="btn-primary-big" id="btn-start-game">開始搓牌</button>
+            <button class="btn-secondary-big" id="btn-resume-game" style="display:none;">繼續上次牌局</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== IN-GAME TABLE SCREEN ==================== -->
+    <section id="screen-game" class="screen">
+      <div class="hud-top-left">
+        <div class="hud-pill">剩餘 <span id="hud-wall">108</span> 張</div>
+        <div class="hud-pill" id="hud-round">血戰第 1 局 · 入門桌</div>
+      </div>
+
+      <div class="hud-top-right">
+        <button class="hud-icon-btn" id="btn-speed" title="切換倍速">1x</button>
+        <button class="hud-icon-btn" id="btn-sound" title="靜音/開啟">
+          <img src="assets/handdrawn/icons/ICO_04_sound.png" alt="音效" />
+        </button>
+        <button class="hud-icon-btn" id="btn-settings" title="設置">
+          <img src="assets/handdrawn/icons/ICO_04_settings.png" alt="設置" />
+        </button>
+        <button class="hud-icon-btn" id="btn-menu" title="菜單">
+          <img src="assets/handdrawn/icons/ICO_04_menu.png" alt="菜單" />
+        </button>
+      </div>
+
+      <!-- 4 Player Cards -->
+      <div class="player-card seat-0" id="pcard-0">
+        <div class="pc-avt-wrap">
+          <img class="pc-avt" src="assets/handdrawn/avatars/AVT_01_01_shiba.png" alt="你" />
+          <img class="pc-dealer" src="assets/handdrawn/icons/ICO_02_dealer.png" alt="莊" />
+        </div>
+        <div class="pc-meta">
+          <div class="pc-name" id="pname-0">阿柴（你）</div>
+          <div class="pc-chips"><img src="assets/handdrawn/icons/ICO_01_coin.png" /><span id="pchips-0">5,000</span></div>
+        </div>
+        <img class="pc-void" id="pvoid-0" alt="定缺" />
+        <div class="pc-won-seal">已胡</div>
+      </div>
+
+      <div class="player-card seat-1" id="pcard-1">
+        <div class="pc-avt-wrap">
+          <img class="pc-avt" src="assets/handdrawn/avatars/AVT_01_02_cat.png" alt="下家" />
+          <img class="pc-dealer" src="assets/handdrawn/icons/ICO_02_dealer.png" alt="莊" />
+        </div>
+        <div class="pc-meta">
+          <div class="pc-name" id="pname-1">橘貓</div>
+          <div class="pc-chips"><img src="assets/handdrawn/icons/ICO_01_coin.png" /><span id="pchips-1">5,000</span></div>
+        </div>
+        <img class="pc-void" id="pvoid-1" alt="定缺" />
+        <div class="pc-won-seal">已胡</div>
+      </div>
+
+      <div class="player-card seat-2" id="pcard-2">
+        <div class="pc-avt-wrap">
+          <img class="pc-avt" src="assets/handdrawn/avatars/AVT_01_03_girl.png" alt="對家" />
+          <img class="pc-dealer" src="assets/handdrawn/icons/ICO_02_dealer.png" alt="莊" />
+        </div>
+        <div class="pc-meta">
+          <div class="pc-name" id="pname-2">小雅</div>
+          <div class="pc-chips"><img src="assets/handdrawn/icons/ICO_01_coin.png" /><span id="pchips-2">5,000</span></div>
+        </div>
+        <img class="pc-void" id="pvoid-2" alt="定缺" />
+        <div class="pc-won-seal">已胡</div>
+      </div>
+
+      <div class="player-card seat-3" id="pcard-3">
+        <div class="pc-avt-wrap">
+          <img class="pc-avt" src="assets/handdrawn/avatars/AVT_01_05_uncle.png" alt="上家" />
+          <img class="pc-dealer" src="assets/handdrawn/icons/ICO_02_dealer.png" alt="莊" />
+        </div>
+        <div class="pc-meta">
+          <div class="pc-name" id="pname-3">陳叔</div>
+          <div class="pc-chips"><img src="assets/handdrawn/icons/ICO_01_coin.png" /><span id="pchips-3">5,000</span></div>
+        </div>
+        <img class="pc-void" id="pvoid-3" alt="定缺" />
+        <div class="pc-won-seal">已胡</div>
+      </div>
+
+      <!-- Central Compass -->
+      <div class="compass-overlay">
+        <div class="compass-dir d-2" id="cdir-2">北</div>
+        <div class="compass-dir d-1" id="cdir-1">東</div>
+        <div class="compass-dir d-0" id="cdir-0">南</div>
+        <div class="compass-dir d-3" id="cdir-3">西</div>
+        <div class="compass-center">
+          <div class="compass-rem" id="compass-rem">55</div>
+          <div class="compass-lbl">剩餘牌數</div>
+        </div>
+      </div>
+
+      <!-- Opponent Hands & Rivers -->
+      <div class="hand-top" id="hand-2"></div>
+      <div class="hand-left" id="hand-3"></div>
+      <div class="hand-right" id="hand-1"></div>
+
+      <div class="river river-0" id="river-0"></div>
+      <div class="river river-1" id="river-1"></div>
+      <div class="river river-2" id="river-2"></div>
+      <div class="river river-3" id="river-3"></div>
+
+      <!-- Bottom Player Hand -->
+      <div class="hand-bottom" id="hand-0"></div>
+
+      <!-- Smart Ting Ready-Hand Bubble -->
+      <div id="ting-bubble"></div>
+
+      <!-- Swap-Three Phase Banner -->
+      <div class="phase-banner" id="banner-swap">
+        <div class="phase-title">換三張：請選擇 3 張同花色手牌交換（<span id="swap-count">0</span>/3）</div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn-act" id="btn-swap-auto" style="height:38px;font-size:14px;">智能推薦</button>
+          <button class="btn-act primary" id="btn-swap-confirm" style="height:38px;font-size:14px;" disabled>確認交換</button>
+        </div>
+      </div>
+
+      <!-- Choose-Void Phase Banner -->
+      <div class="phase-banner" id="banner-void">
+        <div class="phase-title">請選擇本局定缺花色（缺門需優先打出）</div>
+        <div class="void-btns">
+          <button class="void-btn" data-suit="0">
+            <img src="assets/handdrawn/icons/ICO_03_void_wan.png" alt="萬" />
+            <span>缺萬</span><span class="rec-tag" id="rec-0"></span>
+          </button>
+          <button class="void-btn" data-suit="1">
+            <img src="assets/handdrawn/icons/ICO_03_void_tong.png" alt="筒" />
+            <span>缺筒</span><span class="rec-tag" id="rec-1"></span>
+          </button>
+          <button class="void-btn" data-suit="2">
+            <img src="assets/handdrawn/icons/ICO_03_void_tiao.png" alt="條" />
+            <span>缺條</span><span class="rec-tag" id="rec-2"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right-Bottom Action Capsules (胡 / 槓 / 碰 / 過) -->
+      <div class="action-bar" id="action-bar"></div>
+
+      <!-- FX Layer -->
+      <div id="fx-layer"></div>
+    </section>
+
+    <!-- ==================== MODALS ==================== -->
+    <div class="modal-backdrop" id="modal-settle">
+      <div class="lf-modal">
+        <div class="lf-modal-hdr">
+          <span id="settle-title">本局結算</span>
+        </div>
+        <div class="lf-modal-body">
+          <div id="settle-horses"></div>
+          <div id="settle-players"></div>
+          <div class="settle-ledger" id="settle-ledger"></div>
+          <div class="settle-footer">
+            <button class="btn-secondary-big" id="btn-back-lobby" style="height:44px;font-size:15px;">返回大廳</button>
+            <button class="btn-primary-big" id="btn-next-round" style="height:44px;font-size:16px;min-width:170px;">再來一局</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal-settings">
+      <div class="lf-modal" style="width:420px;">
+        <div class="lf-modal-hdr">
+          <span>遊戲設置</span>
+          <button class="lf-modal-close" data-close="modal-settings">×</button>
+        </div>
+        <div class="lf-modal-body">
+          <div class="setting-row">
+            <span>牌桌背景音樂 (BGM)</span>
+            <input type="checkbox" id="chk-bgm" checked />
+          </div>
+          <div class="setting-row">
+            <span>搓牌與觸控音效 (SFX)</span>
+            <input type="checkbox" id="chk-sfx" checked />
+          </div>
+          <div class="setting-row">
+            <span>觸控輕震動反饋</span>
+            <input type="checkbox" id="chk-vib" checked />
+          </div>
+          <div class="settle-footer">
+            <button class="btn-secondary-big" id="btn-restart-round" style="height:40px;font-size:14px;min-width:120px;">重新開局</button>
+            <button class="btn-secondary-big" id="btn-exit-lobby" style="height:40px;font-size:14px;min-width:120px;">返回大廳</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal-mode-intro">
+      <div class="lf-modal">
+        <div class="lf-modal-hdr">
+          <span id="intro-modal-title">玩法講解</span>
+          <button class="lf-modal-close" data-close="modal-mode-intro">×</button>
+        </div>
+        <div class="lf-modal-body">
+          <div id="intro-modal-content"></div>
+          <div class="settle-footer">
+            <button class="btn-secondary-big" id="btn-intro-close" style="height:44px;font-size:15px;">先看看其他玩法</button>
+            <button class="btn-primary-big" id="btn-intro-play" style="height:44px;font-size:16px;min-width:190px;">知道了，開始搓牌</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal-rules">
+      <div class="lf-modal">
+        <div class="lf-modal-hdr">
+          <span id="rules-modal-title">規則說明</span>
+          <button class="lf-modal-close" data-close="modal-rules">×</button>
+        </div>
+        <div class="lf-modal-body" id="rules-modal-body" style="font-size:14px;line-height:1.75;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Portrait Rotate Overlay -->
+<div id="portrait-overlay">
+  <img src="assets/ui/UI_06_rotate_guide.svg" alt="請橫屏遊玩" />
+  <button class="btn-force-rot" id="btn-force-landscape">強制橫屏渲染（鎖定方向時使用）</button>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

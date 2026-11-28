@@ -1,0 +1,353 @@
+{
+  "project": "麗風麻將 (V1.0 方案 B - 清新極簡治癒風)",
+  "assets": {
+    "5.1_scene_bg": [
+      {
+        "path": "bg/BG_01_table_linen.svg",
+        "bytes": 875
+      },
+      {
+        "path": "bg/BG_02_oak_frame_9slice.svg",
+        "bytes": 1231
+      },
+      {
+        "path": "bg/BG_03_table_groove.svg",
+        "bytes": 737
+      },
+      {
+        "path": "bg/BG_04_compass_base.svg",
+        "bytes": 1498
+      },
+      {
+        "path": "bg/BG_05_lobby_bg_fallback.svg",
+        "bytes": 571
+      }
+    ],
+    "5.2_tile_blanks": [
+      {
+        "path": "tiles/blanks/TILE_B01_hand_front.svg",
+        "bytes": 785
+      },
+      {
+        "path": "tiles/blanks/TILE_B02_river_flat.svg",
+        "bytes": 703
+      },
+      {
+        "path": "tiles/blanks/TILE_B03_side_left.svg",
+        "bytes": 616
+      },
+      {
+        "path": "tiles/blanks/TILE_B03_side_right.svg",
+        "bytes": 616
+      },
+      {
+        "path": "tiles/blanks/TILE_B04_kong_back.svg",
+        "bytes": 634
+      },
+      {
+        "path": "tiles/blanks/TILE_B04_wall_lr.svg",
+        "bytes": 630
+      },
+      {
+        "path": "tiles/blanks/TILE_B04_wall_tb.svg",
+        "bytes": 630
+      }
+    ],
+    "5.2_tile_faces": [
+      {
+        "path": "tiles/faces/TILE_F01_wan_1.svg",
+        "bytes": 434
+      },
+      {
+        "path": "tiles/faces/TILE_F01_wan_2.svg",
+        "bytes": 434
+      },
+      {
+        "path": "tiles/faces/TILE_F01_wan_3.svg",
+        "bytes": 434
+      },
+      {
+        "path": "tiles/faces/TILE_F01_wan_4.svg",
+        "bytes": 434
+      },
+      {
+        "path": "tiles/faces/TILE_F01_wan_5.svg",
+        "bytes": 434
+      },
+      {
+        "path": "tiles/faces/TILE_F01_wan_6.svg",
+        "bytes": 434
+      },
+      {
+        "path": "tiles/faces/TILE_F01_wan_7.svg",
+        "bytes": 434
+      },
+      {
+        "path": "tiles/faces/TILE_F01_wan_8.svg",
+        "bytes": 434
+      },
+      {
+        "path": "tiles/faces/TILE_F01_wan_9.svg",
+        "bytes": 434
+      },
+      {
+        "path": "tiles/faces/TILE_F02_tong_1.svg",
+        "bytes": 640
+      },
+      {
+        "path": "tiles/faces/TILE_F02_tong_2.svg",
+        "bytes": 443
+      },
+      {
+        "path": "tiles/faces/TILE_F02_tong_3.svg",
+        "bytes": 608
+      },
+      {
+        "path": "tiles/faces/TILE_F02_tong_4.svg",
+        "bytes": 775
+      },
+      {
+        "path": "tiles/faces/TILE_F02_tong_5.svg",
+        "bytes": 942
+      },
+      {
+        "path": "tiles/faces/TILE_F02_tong_6.svg",
+        "bytes": 1121
+      },
+      {
+        "path": "tiles/faces/TILE_F02_tong_7.svg",
+        "bytes": 1276
+      },
+      {
+        "path": "tiles/faces/TILE_F02_tong_8.svg",
+        "bytes": 1449
+      },
+      {
+        "path": "tiles/faces/TILE_F02_tong_9.svg",
+        "bytes": 1619
+      },
+      {
+        "path": "tiles/faces/TILE_F03_tiao_1.svg",
+        "bytes": 855
+      },
+      {
+        "path": "tiles/faces/TILE_F03_tiao_2.svg",
+        "bytes": 779
+      },
+      {
+        "path": "tiles/faces/TILE_F03_tiao_3.svg",
+        "bytes": 1109
+      },
+      {
+        "path": "tiles/faces/TILE_F03_tiao_4.svg",
+        "bytes": 1443
+      },
+      {
+        "path": "tiles/faces/TILE_F03_tiao_5.svg",
+        "bytes": 1777
+      },
+      {
+        "path": "tiles/faces/TILE_F03_tiao_6.svg",
+        "bytes": 2111
+      },
+      {
+        "path": "tiles/faces/TILE_F03_tiao_7.svg",
+        "bytes": 2441
+      },
+      {
+        "path": "tiles/faces/TILE_F03_tiao_8.svg",
+        "bytes": 2901
+      },
+      {
+        "path": "tiles/faces/TILE_F03_tiao_9.svg",
+        "bytes": 3107
+      }
+    ],
+    "5.3_avatars": [
+      {
+        "path": "avatars/AVT_01_01_shiba.svg",
+        "bytes": 545
+      },
+      {
+        "path": "avatars/AVT_01_02_cat.svg",
+        "bytes": 545
+      },
+      {
+        "path": "avatars/AVT_01_03_girl.svg",
+        "bytes": 545
+      },
+      {
+        "path": "avatars/AVT_01_04_boy.svg",
+        "bytes": 545
+      },
+      {
+        "path": "avatars/AVT_01_05_uncle.svg",
+        "bytes": 545
+      },
+      {
+        "path": "avatars/AVT_01_06_rabbit.svg",
+        "bytes": 545
+      }
+    ],
+    "5.3_icons": [
+      {
+        "path": "icons/ICO_01_coin.svg",
+        "bytes": 402
+      },
+      {
+        "path": "icons/ICO_02_dealer.svg",
+        "bytes": 402
+      },
+      {
+        "path": "icons/ICO_03_void_tiao.svg",
+        "bytes": 363
+      },
+      {
+        "path": "icons/ICO_03_void_tong.svg",
+        "bytes": 363
+      },
+      {
+        "path": "icons/ICO_03_void_wan.svg",
+        "bytes": 363
+      },
+      {
+        "path": "icons/ICO_04_back.svg",
+        "bytes": 260
+      },
+      {
+        "path": "icons/ICO_04_deck.svg",
+        "bytes": 429
+      },
+      {
+        "path": "icons/ICO_04_menu.svg",
+        "bytes": 276
+      },
+      {
+        "path": "icons/ICO_04_settings.svg",
+        "bytes": 388
+      },
+      {
+        "path": "icons/ICO_04_sound_off.svg",
+        "bytes": 382
+      },
+      {
+        "path": "icons/ICO_04_sound_on.svg",
+        "bytes": 340
+      },
+      {
+        "path": "icons/ICO_04_speed.svg",
+        "bytes": 309
+      }
+    ],
+    "5.4_ui": [
+      {
+        "path": "ui/UI_01_logo.svg",
+        "bytes": 765
+      },
+      {
+        "path": "ui/UI_02_to_05_components.css",
+        "bytes": 3191
+      },
+      {
+        "path": "ui/UI_06_rotate_guide.svg",
+        "bytes": 1073
+      }
+    ],
+    "5.5_fx": [
+      {
+        "path": "fx/FX_01_gang.svg",
+        "bytes": 721
+      },
+      {
+        "path": "fx/FX_01_hu.svg",
+        "bytes": 721
+      },
+      {
+        "path": "fx/FX_01_peng.svg",
+        "bytes": 721
+      },
+      {
+        "path": "fx/FX_01_zimo.svg",
+        "bytes": 724
+      },
+      {
+        "path": "fx/FX_02_discard_cursor.svg",
+        "bytes": 285
+      },
+      {
+        "path": "fx/FX_03_particle_confetti.svg",
+        "bytes": 222
+      },
+      {
+        "path": "fx/FX_03_particle_leaf.svg",
+        "bytes": 300
+      },
+      {
+        "path": "fx/FX_03_particle_star.svg",
+        "bytes": 235
+      },
+      {
+        "path": "fx/FX_04_swap_across.svg",
+        "bytes": 473
+      },
+      {
+        "path": "fx/FX_04_swap_ccw.svg",
+        "bytes": 448
+      },
+      {
+        "path": "fx/FX_04_swap_cw.svg",
+        "bytes": 444
+      }
+    ],
+    "5.6_audio": [
+      {
+        "path": "audio/BGM_01_table_loop.wav",
+        "bytes": 264644
+      },
+      {
+        "path": "audio/SFX_01_draw.wav",
+        "bytes": 6658
+      },
+      {
+        "path": "audio/SFX_02_discard_1.wav",
+        "bytes": 8864
+      },
+      {
+        "path": "audio/SFX_02_discard_2.wav",
+        "bytes": 8864
+      },
+      {
+        "path": "audio/SFX_02_discard_3.wav",
+        "bytes": 8864
+      },
+      {
+        "path": "audio/SFX_03_shuffle.wav",
+        "bytes": 35324
+      },
+      {
+        "path": "audio/SFX_04_ui_click.wav",
+        "bytes": 4454
+      },
+      {
+        "path": "audio/SFX_05_gang.wav",
+        "bytes": 28708
+      },
+      {
+        "path": "audio/SFX_05_hu.wav",
+        "bytes": 48554
+      },
+      {
+        "path": "audio/SFX_05_peng.wav",
+        "bytes": 19888
+      },
+      {
+        "path": "audio/SFX_06_draw.wav",
+        "bytes": 52964
+      },
+      {
+        "path": "audio/SFX_06_win.wav",
+        "bytes": 66194
+      }
+    ]
+  }
+}

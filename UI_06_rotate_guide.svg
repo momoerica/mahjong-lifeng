@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <style>
+    .phone { transform-origin: 120px 88px; animation: tilt 2.6s ease-in-out infinite; }
+    @keyframes tilt { 0%, 20% { transform: rotate(0deg); } 55%, 80% { transform: rotate(-90deg); } 100% { transform: rotate(0deg); } }
+  </style>
+  <rect width="240" height="200" rx="24" fill="#FBF7EE"/>
+  <path d="M62 88 A58 58 0 0 1 120 30" stroke="#D96B43" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <polyline points="113,24 122,30 113,36" stroke="#D96B43" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="phone">
+    <rect x="92" y="42" width="56" height="92" rx="12" fill="#8FA998" stroke="#4A3B32" stroke-width="3.2"/>
+    <rect x="98" y="54" width="44" height="66" rx="4" fill="#FBF7EE"/>
+    <circle cx="120" cy="127" r="2.8" fill="#4A3B32"/>
+  </g>
+  <text x="120" y="172" text-anchor="middle" fill="#4A3B32" font-family="'PingFang TC','Noto Sans TC',sans-serif" font-size="14" font-weight="600">請橫屏享受搓牌時光</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" fill="none">
+  <path d="M58 132 C42 98, 56 54, 96 34 C86 68, 76 102, 58 132 Z" fill="#8FA998"/>
+  <path d="M62 126 C88 112, 112 88, 122 58 C94 74, 72 96, 62 126 Z" fill="#AFC7BA"/>
+  <text x="336" y="114" text-anchor="middle" fill="#4A3B32" font-family="'Songti TC','Noto Serif CJK TC',serif" font-size="82" font-weight="700" letter-spacing="10">麗風麻將</text>
+  <rect x="548" y="88" width="44" height="58" rx="9" fill="#FBF7EE" stroke="#4A3B32" stroke-width="3"/>
+  <rect x="550" y="136" width="40" height="8" rx="3" fill="#AFC7BA"/>
+  <text x="570" y="124" text-anchor="middle" fill="#5A856D" font-family="'Songti TC','Noto Serif CJK TC',serif" font-size="24" font-weight="700">發</text>
+</svg>
