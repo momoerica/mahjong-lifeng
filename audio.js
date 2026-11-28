@@ -58,9 +58,9 @@
       if (!list || !list.length) return;
       const src = list[Math.floor(Math.random() * list.length)];
       try {
-        const inst = src.cloneNode();
-        inst.volume = volume;
-        inst.play().catch(() => {});
+        src.volume = volume;
+        src.currentTime = 0;
+        src.play().catch(() => {});
       } catch (e) {}
     }
 

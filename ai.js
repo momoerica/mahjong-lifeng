@@ -6,7 +6,15 @@
 
   const E = global.MahjongEngine;
 
+  const SUIT_CACHE = new Map();
+
   function bestSuitScore(c, offset) {
+    const key = (c[offset] << 24) | (c[offset+1] << 21) | (c[offset+2] << 18)
+              | (c[offset+3] << 15) | (c[offset+4] << 12) | (c[offset+5] << 9)
+              | (c[offset+6] << 6) | (c[offset+7] << 3) | c[offset+8];
+    const cached = SUIT_CACHE.get(key);
+    if (cached !== undefined) return cached;
+
     const arr = [
       c[offset], c[offset+1], c[offset+2],
       c[offset+3], c[offset+4], c[offset+5],
@@ -34,7 +42,9 @@
     }
 
     dfs(0, 0, 0);
-    return { m: bestM, t: bestT };
+    const res = { m: bestM, t: bestT };
+    if (SUIT_CACHE.size < 20000) SUIT_CACHE.set(key, res);
+    return res;
   }
 
   function honorScore(c) {
@@ -226,7 +236,7 @@
   }
 
   function thinkDelay(difficulty, speedMult) {
-    const ranges = { easy: [400, 700], medium: [500, 900], hard: [600, 1100] };
+    const ranges = { easy: [180, 320], medium: [220, 380], hard: [260, 440] };
     const [lo, hi] = ranges[difficulty] || [500, 800];
     return Math.round((lo + Math.random() * (hi - lo)) / (speedMult || 1));
   }

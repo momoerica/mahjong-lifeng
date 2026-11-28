@@ -21,25 +21,28 @@ html, body {
   color: var(--lf-espresso);
 }
 
-/* Full-bleed outer wood/sage backdrop so ultra-wide screens have zero black bars */
+/* Full-bleed outer sage backdrop so ultra-wide & mobile screens have zero black bars */
 #app-shell {
-  position: fixed; inset: 0;
-  display: flex; align-items: center; justify-content: center;
+  position: fixed; left: 0; top: 0;
+  width: 100vw; height: 100vh;
+  width: 100dvw; height: 100dvh;
   background: radial-gradient(circle at center, #9ab3a2 0%, #7d9887 70%, #6f8a79 100%);
   overflow: hidden;
+  touch-action: none;
 }
 
-/* Force 90deg landscape mode for locked portrait phones */
+/* Force 90deg landscape mode for locked portrait phones (dimensions set precisely in JS) */
 body.force-landscape #app-shell {
-  width: 100vh; height: 100vw;
   transform: rotate(90deg) translateY(-100%);
   transform-origin: top left;
 }
 
-/* 1280x720 proportional safe-area stage */
+/* Strict 1280x720 safe-area stage: absolute centered so mobile never flex-shrinks its coordinates */
 #stage {
-  position: relative;
+  position: absolute;
+  left: 50%; top: 50%;
   width: 1280px; height: 720px;
+  min-width: 1280px; min-height: 720px;
   transform-origin: center center;
   overflow: hidden;
   border-radius: 14px;
@@ -301,9 +304,10 @@ body.force-landscape #app-shell {
 /* ===================== TILES & RIVERS ===================== */
 .tile {
   position: relative; display: inline-block; flex-shrink: 0;
-  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.18s ease;
+  overflow: hidden;
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.14s ease;
 }
-.tile img.t-blank { width: 100%; height: 100%; display: block; pointer-events: none; }
+.tile img.t-blank { width: 100%; height: 100%; display: block; pointer-events: none; object-fit: fill; }
 .tile img.t-face { position: absolute; pointer-events: none; object-fit: contain; }
 
 /* Player Bottom Hand Tiles (Large & easy to tap) */
@@ -316,9 +320,9 @@ body.force-landscape #app-shell {
 .hand-bottom .tiles-group { display: flex; align-items: flex-end; gap: 2px; }
 
 .tile-hand {
-  width: 66px; height: 92px; cursor: pointer;
+  width: 66px; height: 92px; cursor: pointer; touch-action: none;
 }
-.tile-hand img.t-face { left: 7px; top: 18px; width: 52px; height: 66px; }
+.tile-hand img.t-face { left: 11%; top: 23%; width: 65%; height: 66%; }
 .tile-hand.drawn-gap { margin-left: 24px; }
 .tile-hand:hover { transform: translateY(-6px); }
 .tile-hand.selected {
@@ -331,13 +335,13 @@ body.force-landscape #app-shell {
 }
 /* Void suit tile auto-dimmed 12% warm gray */
 .tile-hand.is-void::after {
-  content: ""; position: absolute; inset: 4px 3px 3px 3px; border-radius: 10px;
+  content: ""; position: absolute; left: 6%; top: 18%; width: 74%; height: 76%; border-radius: 8px;
   background: rgba(94, 86, 78, 0.22); pointer-events: none;
 }
 
 /* Meld tiles (open peng/gang) */
 .tile-meld { width: 48px; height: 64px; }
-.tile-meld img.t-face { left: 6px; top: 6px; width: 36px; height: 46px; }
+.tile-meld img.t-face { left: 15%; top: 9%; width: 70%; height: 64%; }
 
 /* Opponent concealed hands */
 .hand-top {
@@ -345,6 +349,7 @@ body.force-landscape #app-shell {
   display: flex; align-items: center; gap: 2px; z-index: 12;
 }
 .tile-back-sm { width: 34px; height: 46px; }
+.tile-back-sm img.t-face { left: 15%; top: 9%; width: 70%; height: 64%; }
 
 .hand-left {
   position: absolute; left: 204px; top: 50%; transform: translateY(-50%);
@@ -363,8 +368,8 @@ body.force-landscape #app-shell {
 .river-3 { left: 266px; top: 50%; transform: translateY(-50%); width: 176px; }
 .river-1 { right: 266px; top: 50%; transform: translateY(-50%); width: 176px; }
 
-.tile-river { width: 42px; height: 54px; }
-.tile-river img.t-face { left: 5px; top: 5px; width: 32px; height: 39px; }
+.tile-river { width: 42px; height: 54px; overflow: visible; }
+.tile-river img.t-face { left: 15%; top: 9%; width: 70%; height: 64%; }
 .tile-river.same-highlight {
   filter: drop-shadow(0 0 8px rgba(217, 107, 67, 0.95));
   transform: scale(1.06); z-index: 12;
@@ -414,7 +419,7 @@ body.force-landscape #app-shell {
 .ting-title { font-size: 14px; font-weight: 800; color: var(--lf-terra); margin-right: 4px; }
 .ting-item { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; }
 .ting-item .tile-mini { width: 34px; height: 46px; }
-.ting-item .tile-mini img.t-face { left: 4px; top: 8px; width: 26px; height: 32px; }
+.ting-item .tile-mini img.t-face { left: 11%; top: 23%; width: 65%; height: 66%; }
 .ting-item .t-left { color: var(--lf-deep-sage); }
 .ting-item .t-fan { color: var(--lf-terra); }
 

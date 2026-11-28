@@ -76,14 +76,24 @@
 
   // ===================== STAGE SCALING =====================
   function fitStage() {
+    const shell = document.getElementById('app-shell');
     const stage = document.getElementById('stage');
     const forced = document.body.classList.contains('force-landscape');
-    const vw = forced ? window.innerHeight : window.innerWidth;
-    const vh = forced ? window.innerWidth : window.innerHeight;
-    stage.style.transform = `scale(${Math.min(vw / 1280, vh / 720)})`;
+    const vv = window.visualViewport;
+    const rawW = vv ? vv.width : window.innerWidth;
+    const rawH = vv ? vv.height : window.innerHeight;
+    const vw = forced ? rawH : rawW;
+    const vh = forced ? rawW : rawH;
+
+    shell.style.width = vw + 'px';
+    shell.style.height = vh + 'px';
+
+    const scale = Math.min(vw / 1280, vh / 720);
+    stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
   }
   window.addEventListener('resize', fitStage);
-  window.addEventListener('orientationchange', fitStage);
+  window.addEventListener('orientationchange', () => setTimeout(fitStage, 120));
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fitStage);
 
   // ===================== LOBBY & MODE INTRO =====================
   function refreshLobby() {
@@ -515,7 +525,7 @@
     }
 
     const nextS = nextActiveSeat(fromSeat);
-    aiTimer = setTimeout(() => startTurnDraw(nextS), Math.round(280 / cfg.speed));
+    aiTimer = setTimeout(() => startTurnDraw(nextS), Math.round(130 / cfg.speed));
   }
 
   // ===================== ACTIONS: PENG / GANG / HU =====================
@@ -565,7 +575,7 @@
     saveGameState();
     renderAll();
 
-    aiTimer = setTimeout(() => startTurnDraw(seat), Math.round(520 / cfg.speed));
+    aiTimer = setTimeout(() => startTurnDraw(seat), Math.round(260 / cfg.speed));
   }
 
   function executeSelfGang(seat, opt) {
@@ -605,7 +615,7 @@
     saveGameState();
     renderAll();
 
-    aiTimer = setTimeout(() => startTurnDraw(seat), Math.round(520 / cfg.speed));
+    aiTimer = setTimeout(() => startTurnDraw(seat), Math.round(260 / cfg.speed));
   }
 
   function executeHu(seat, winTile, fromSeat, isZimo) {
@@ -767,7 +777,7 @@
         hh += `<div class="horse-tile-wrap">
           <div class="tile tile-mini" style="width:38px;height:52px;">
             <img class="t-blank" src="TILE_B01_hand_front.png" />
-            <img class="t-face" style="left:4px;top:9px;width:30px;height:36px;" src="${E.tileFacePath(h.tile)}" />
+            <img class="t-face" style="left:11%;top:23%;width:65%;height:66%;" src="${E.tileFacePath(h.tile)}" />
           </div>
           <span class="${h.hit ? 'horse-hit' : 'horse-miss'}">${E.tileLabel(h.tile)} ${h.hit ? '中馬!' : '未中'}</span>
         </div>`;
@@ -945,20 +955,21 @@
   function updateTingBubbleForSelection(idx) {
     const p0 = state.players[0];
     if (p0.hand.length % 3 !== 2) { hideTingBubble(); return; }
-    const vis = getVisibleCounts(0);
-    const map = E.getTingMap(p0.hand, p0.melds, p0.voidSuit, vis, state.capMult, state.mode);
-    const tile = p0.hand[idx];
-    const waits = map[tile];
+    const rem = p0.hand.slice();
+    rem.splice(idx, 1);
+    const waits = E.getWaitingTiles(rem, p0.melds, p0.voidSuit, state.capMult, state.mode);
     const bub = document.getElementById('ting-bubble');
     if (!waits || waits.length === 0) { hideTingBubble(); return; }
+    const vis = getVisibleCounts(0);
     let html = '<span class="ting-title">聽牌提示</span>';
     for (const w of waits) {
+      const left = Math.max(0, 4 - vis[w.tile]);
       html += `<div class="ting-item">
         <div class="tile tile-mini">
           <img class="t-blank" src="TILE_B01_hand_front.png" />
           <img class="t-face" src="${E.tileFacePath(w.tile)}" />
         </div>
-        <span class="t-left">剩${w.left}張</span>
+        <span class="t-left">剩${left}張</span>
         <span class="t-fan">${w.fan}番</span>
       </div>`;
     }
