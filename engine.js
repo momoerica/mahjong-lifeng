@@ -74,12 +74,12 @@
   }
 
   function tileFacePath(t) {
-    if (t >= 27) return `assets/tiles/faces/TILE_F04_${HONOR_KEYS[t - 27]}.svg`;
+    if (t >= 27) return `TILE_F04_${HONOR_KEYS[t - 27]}.svg`;
     const s = tileSuit(t);
     const r = tileRank(t);
-    if (s === 0) return `assets/handdrawn/tiles/faces/TILE_F01_wan_${r}.png`;
-    if (s === 1) return `assets/handdrawn/tiles/faces/TILE_F02_tong_${r}.png`;
-    return `assets/handdrawn/tiles/faces/TILE_F03_tiao_${r}.png`;
+    if (s === 0) return `TILE_F01_wan_${r}.png`;
+    if (s === 1) return `TILE_F02_tong_${r}.png`;
+    return `TILE_F03_tiao_${r}.png`;
   }
 
   function mulberry32(seed) {

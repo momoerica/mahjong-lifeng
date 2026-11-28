@@ -19,16 +19,16 @@
   };
 
   const VOID_ICONS = [
-    'assets/handdrawn/icons/ICO_03_void_wan.png',
-    'assets/handdrawn/icons/ICO_03_void_tong.png',
-    'assets/handdrawn/icons/ICO_03_void_tiao.png'
+    'ICO_03_void_wan.png',
+    'ICO_03_void_tong.png',
+    'ICO_03_void_tiao.png'
   ];
 
   const SEAT_META = [
-    { name: '阿柴（你）', avt: 'assets/handdrawn/avatars/AVT_01_01_shiba.png' },
-    { name: '橘貓',       avt: 'assets/handdrawn/avatars/AVT_01_02_cat.png' },
-    { name: '小雅',       avt: 'assets/handdrawn/avatars/AVT_01_03_girl.png' },
-    { name: '陳叔',       avt: 'assets/handdrawn/avatars/AVT_01_05_uncle.png' }
+    { name: '阿柴（你）', avt: 'AVT_01_01_shiba.png' },
+    { name: '橘貓',       avt: 'AVT_01_02_cat.png' },
+    { name: '小雅',       avt: 'AVT_01_03_girl.png' },
+    { name: '陳叔',       avt: 'AVT_01_05_uncle.png' }
   ];
 
   const STAMP_POS = [
@@ -766,7 +766,7 @@
       for (const h of state.horses) {
         hh += `<div class="horse-tile-wrap">
           <div class="tile tile-mini" style="width:38px;height:52px;">
-            <img class="t-blank" src="assets/handdrawn/tiles/blanks/TILE_B01_hand_front.png" />
+            <img class="t-blank" src="TILE_B01_hand_front.png" />
             <img class="t-face" style="left:4px;top:9px;width:30px;height:36px;" src="${E.tileFacePath(h.tile)}" />
           </div>
           <span class="${h.hit ? 'horse-hit' : 'horse-miss'}">${E.tileLabel(h.tile)} ${h.hit ? '中馬!' : '未中'}</span>
@@ -849,7 +849,7 @@
         for (let k = 0; k < cnt; k++) {
           const isHidden = (m.type === 'angang' && k < 3);
           html += makeTileHTML(
-            isHidden ? 'assets/handdrawn/tiles/blanks/TILE_B04_back.png' : 'assets/handdrawn/tiles/blanks/TILE_B02_river_flat.png',
+            isHidden ? 'TILE_B04_back.png' : 'TILE_B02_river_flat.png',
             isHidden ? '' : E.tileFacePath(m.tile),
             'tile-meld'
           );
@@ -872,7 +872,7 @@
         isVoid ? 'is-void' : ''
       ].filter(Boolean).join(' ');
       html += `<div class="tile ${cls}" data-idx="${i}">
-        <img class="t-blank" src="assets/handdrawn/tiles/blanks/TILE_B01_hand_front.png" />
+        <img class="t-blank" src="TILE_B01_hand_front.png" />
         <img class="t-face" src="${E.tileFacePath(t)}" />
       </div>`;
     }
@@ -909,11 +909,11 @@
       let oh = '';
       if (p.hasWon) {
         for (const t of p.hand) {
-          oh += makeTileHTML('assets/handdrawn/tiles/blanks/TILE_B02_river_flat.png', E.tileFacePath(t), 'tile-back-sm');
+          oh += makeTileHTML('TILE_B02_river_flat.png', E.tileFacePath(t), 'tile-back-sm');
         }
       } else {
         const cls = s === 2 ? 'tile-back-sm' : 'tile-back-side';
-        const src = s === 2 ? 'assets/handdrawn/tiles/blanks/TILE_B04_back.png' : 'assets/handdrawn/tiles/blanks/TILE_B03_side.png';
+        const src = s === 2 ? 'TILE_B04_back.png' : 'TILE_B03_side.png';
         for (let k = 0; k < p.hand.length; k++) oh += makeTileHTML(src, '', cls);
       }
       el.innerHTML = oh;
@@ -933,9 +933,9 @@
         const isLast = (state.lastDiscard && state.lastDiscard.seat === s && i === riv.length - 1);
         const hi = (selTile >= 0 && t === selTile) ? 'same-highlight' : '';
         rh += `<div class="tile tile-river ${hi}">
-          <img class="t-blank" src="assets/handdrawn/tiles/blanks/TILE_B02_river_flat.png" />
+          <img class="t-blank" src="TILE_B02_river_flat.png" />
           <img class="t-face" src="${E.tileFacePath(t)}" />
-          ${isLast ? '<img class="discard-cursor" src="assets/handdrawn/fx/FX_02_cursor.png" />' : ''}
+          ${isLast ? '<img class="discard-cursor" src="FX_02_cursor.png" />' : ''}
         </div>`;
       }
       rEl.innerHTML = rh;
@@ -955,7 +955,7 @@
     for (const w of waits) {
       html += `<div class="ting-item">
         <div class="tile tile-mini">
-          <img class="t-blank" src="assets/handdrawn/tiles/blanks/TILE_B01_hand_front.png" />
+          <img class="t-blank" src="TILE_B01_hand_front.png" />
           <img class="t-face" src="${E.tileFacePath(w.tile)}" />
         </div>
         <span class="t-left">剩${w.left}張</span>
@@ -1016,7 +1016,7 @@
     const layer = document.getElementById('fx-layer');
     const img = document.createElement('img');
     img.className = 'fx-stamp';
-    img.src = `assets/handdrawn/fx/FX_01_${kind}.png`;
+    img.src = `FX_01_${kind}.png`;
     img.style.left = STAMP_POS[seat].x + 'px';
     img.style.top = STAMP_POS[seat].y + 'px';
     layer.appendChild(img);
@@ -1037,9 +1037,9 @@
   function spawnCelebrationParticles() {
     const layer = document.getElementById('fx-layer');
     const imgs = [
-      'assets/handdrawn/fx/FX_03_star.png',
-      'assets/handdrawn/fx/FX_03_leaf.png',
-      'assets/handdrawn/fx/FX_03_confetti.png'
+      'FX_03_star.png',
+      'FX_03_leaf.png',
+      'FX_03_confetti.png'
     ];
     for (let i = 0; i < 18; i++) {
       const p = document.createElement('img');

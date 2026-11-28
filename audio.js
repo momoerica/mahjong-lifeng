@@ -15,19 +15,19 @@
       this.bgm = null;
 
       const sfxFiles = {
-        draw: ['assets/audio/SFX_01_draw.wav'],
+        draw: ['SFX_01_draw.wav'],
         discard: [
-          'assets/audio/SFX_02_discard_1.wav',
-          'assets/audio/SFX_02_discard_2.wav',
-          'assets/audio/SFX_02_discard_3.wav'
+          'SFX_02_discard_1.wav',
+          'SFX_02_discard_2.wav',
+          'SFX_02_discard_3.wav'
         ],
-        shuffle: ['assets/audio/SFX_03_shuffle.wav'],
-        click: ['assets/audio/SFX_04_ui_click.wav'],
-        peng: ['assets/audio/SFX_05_peng.wav'],
-        gang: ['assets/audio/SFX_05_gang.wav'],
-        hu: ['assets/audio/SFX_05_hu.wav'],
-        win: ['assets/audio/SFX_06_win.wav'],
-        exhaust: ['assets/audio/SFX_06_draw.wav']
+        shuffle: ['SFX_03_shuffle.wav'],
+        click: ['SFX_04_ui_click.wav'],
+        peng: ['SFX_05_peng.wav'],
+        gang: ['SFX_05_gang.wav'],
+        hu: ['SFX_05_hu.wav'],
+        win: ['SFX_06_win.wav'],
+        exhaust: ['SFX_06_draw.wav']
       };
 
       for (const [key, urls] of Object.entries(sfxFiles)) {
@@ -38,7 +38,7 @@
         });
       }
 
-      this.bgm = new Audio('assets/audio/BGM_01_table_loop.wav');
+      this.bgm = new Audio('BGM_01_table_loop.wav');
       this.bgm.loop = true;
       this.bgm.volume = 0.28;
       this.bgm.preload = 'auto';

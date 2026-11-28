@@ -51,7 +51,7 @@ body.force-landscape #app-shell {
 
 /* ===================== LOBBY SCREEN ===================== */
 #screen-lobby {
-  background: url('../assets/handdrawn/bg/BG_05_lobby.jpg') center/cover no-repeat;
+  background: url('BG_05_lobby.jpg') center/cover no-repeat;
 }
 
 .lobby-topbar {
@@ -186,7 +186,7 @@ body.force-landscape #app-shell {
 
 /* ===================== IN-GAME TABLE SCREEN ===================== */
 #screen-game {
-  background: url('../assets/handdrawn/bg/BG_table.jpg') center/100% 100% no-repeat;
+  background: url('BG_table.jpg') center/100% 100% no-repeat;
 }
 
 /* Top HUD */

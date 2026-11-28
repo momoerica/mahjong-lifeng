@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>《麗風麻將》單機 H5 治癒系四川血戰到底</title>
-  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="game.css" />
 </head>
 <body>
 <div id="app-shell">
@@ -13,11 +13,11 @@
     <section id="screen-lobby" class="screen active">
       <div class="lobby-topbar">
         <div class="profile-pill">
-          <img class="avt" id="lobby-avt" src="assets/handdrawn/avatars/AVT_01_01_shiba.png" alt="頭像" />
+          <img class="avt" id="lobby-avt" src="AVT_01_01_shiba.png" alt="頭像" />
           <div>
             <div style="font-size:13px;font-weight:800;">阿柴（你）</div>
             <div class="coins-row">
-              <img src="assets/handdrawn/icons/ICO_01_coin.png" alt="金幣" />
+              <img src="ICO_01_coin.png" alt="金幣" />
               <span id="lobby-coins">5,000</span>
               <button class="btn-relief" id="btn-relief" style="display:none;">領取每日補助 +2000</button>
             </div>
@@ -26,13 +26,13 @@
         <div style="display:flex;gap:10px;">
           <button class="hud-icon-btn" id="lobby-btn-rules" title="規則說明">規則</button>
           <button class="hud-icon-btn" id="lobby-btn-settings" title="設置">
-            <img src="assets/handdrawn/icons/ICO_04_settings.png" alt="設置" />
+            <img src="ICO_04_settings.png" alt="設置" />
           </button>
         </div>
       </div>
 
       <div class="lobby-center">
-        <img class="lobby-logo" src="assets/handdrawn/ui/UI_01_logo.png" alt="麗風麻將" />
+        <img class="lobby-logo" src="UI_01_logo.png" alt="麗風麻將" />
         <div class="lobby-panel">
           <div class="section-label">選擇麻將玩法（點擊切換可查看玩法講解）</div>
           <div class="mode-cards">
@@ -104,25 +104,25 @@
       <div class="hud-top-right">
         <button class="hud-icon-btn" id="btn-speed" title="切換倍速">1x</button>
         <button class="hud-icon-btn" id="btn-sound" title="靜音/開啟">
-          <img src="assets/handdrawn/icons/ICO_04_sound.png" alt="音效" />
+          <img src="ICO_04_sound.png" alt="音效" />
         </button>
         <button class="hud-icon-btn" id="btn-settings" title="設置">
-          <img src="assets/handdrawn/icons/ICO_04_settings.png" alt="設置" />
+          <img src="ICO_04_settings.png" alt="設置" />
         </button>
         <button class="hud-icon-btn" id="btn-menu" title="菜單">
-          <img src="assets/handdrawn/icons/ICO_04_menu.png" alt="菜單" />
+          <img src="ICO_04_menu.png" alt="菜單" />
         </button>
       </div>
 
       <!-- 4 Player Cards -->
       <div class="player-card seat-0" id="pcard-0">
         <div class="pc-avt-wrap">
-          <img class="pc-avt" src="assets/handdrawn/avatars/AVT_01_01_shiba.png" alt="你" />
-          <img class="pc-dealer" src="assets/handdrawn/icons/ICO_02_dealer.png" alt="莊" />
+          <img class="pc-avt" src="AVT_01_01_shiba.png" alt="你" />
+          <img class="pc-dealer" src="ICO_02_dealer.png" alt="莊" />
         </div>
         <div class="pc-meta">
           <div class="pc-name" id="pname-0">阿柴（你）</div>
-          <div class="pc-chips"><img src="assets/handdrawn/icons/ICO_01_coin.png" /><span id="pchips-0">5,000</span></div>
+          <div class="pc-chips"><img src="ICO_01_coin.png" /><span id="pchips-0">5,000</span></div>
         </div>
         <img class="pc-void" id="pvoid-0" alt="定缺" />
         <div class="pc-won-seal">已胡</div>
@@ -130,12 +130,12 @@
 
       <div class="player-card seat-1" id="pcard-1">
         <div class="pc-avt-wrap">
-          <img class="pc-avt" src="assets/handdrawn/avatars/AVT_01_02_cat.png" alt="下家" />
-          <img class="pc-dealer" src="assets/handdrawn/icons/ICO_02_dealer.png" alt="莊" />
+          <img class="pc-avt" src="AVT_01_02_cat.png" alt="下家" />
+          <img class="pc-dealer" src="ICO_02_dealer.png" alt="莊" />
         </div>
         <div class="pc-meta">
           <div class="pc-name" id="pname-1">橘貓</div>
-          <div class="pc-chips"><img src="assets/handdrawn/icons/ICO_01_coin.png" /><span id="pchips-1">5,000</span></div>
+          <div class="pc-chips"><img src="ICO_01_coin.png" /><span id="pchips-1">5,000</span></div>
         </div>
         <img class="pc-void" id="pvoid-1" alt="定缺" />
         <div class="pc-won-seal">已胡</div>
@@ -143,12 +143,12 @@
 
       <div class="player-card seat-2" id="pcard-2">
         <div class="pc-avt-wrap">
-          <img class="pc-avt" src="assets/handdrawn/avatars/AVT_01_03_girl.png" alt="對家" />
-          <img class="pc-dealer" src="assets/handdrawn/icons/ICO_02_dealer.png" alt="莊" />
+          <img class="pc-avt" src="AVT_01_03_girl.png" alt="對家" />
+          <img class="pc-dealer" src="ICO_02_dealer.png" alt="莊" />
         </div>
         <div class="pc-meta">
           <div class="pc-name" id="pname-2">小雅</div>
-          <div class="pc-chips"><img src="assets/handdrawn/icons/ICO_01_coin.png" /><span id="pchips-2">5,000</span></div>
+          <div class="pc-chips"><img src="ICO_01_coin.png" /><span id="pchips-2">5,000</span></div>
         </div>
         <img class="pc-void" id="pvoid-2" alt="定缺" />
         <div class="pc-won-seal">已胡</div>
@@ -156,12 +156,12 @@
 
       <div class="player-card seat-3" id="pcard-3">
         <div class="pc-avt-wrap">
-          <img class="pc-avt" src="assets/handdrawn/avatars/AVT_01_05_uncle.png" alt="上家" />
-          <img class="pc-dealer" src="assets/handdrawn/icons/ICO_02_dealer.png" alt="莊" />
+          <img class="pc-avt" src="AVT_01_05_uncle.png" alt="上家" />
+          <img class="pc-dealer" src="ICO_02_dealer.png" alt="莊" />
         </div>
         <div class="pc-meta">
           <div class="pc-name" id="pname-3">陳叔</div>
-          <div class="pc-chips"><img src="assets/handdrawn/icons/ICO_01_coin.png" /><span id="pchips-3">5,000</span></div>
+          <div class="pc-chips"><img src="ICO_01_coin.png" /><span id="pchips-3">5,000</span></div>
         </div>
         <img class="pc-void" id="pvoid-3" alt="定缺" />
         <div class="pc-won-seal">已胡</div>
@@ -209,15 +209,15 @@
         <div class="phase-title">請選擇本局定缺花色（缺門需優先打出）</div>
         <div class="void-btns">
           <button class="void-btn" data-suit="0">
-            <img src="assets/handdrawn/icons/ICO_03_void_wan.png" alt="萬" />
+            <img src="ICO_03_void_wan.png" alt="萬" />
             <span>缺萬</span><span class="rec-tag" id="rec-0"></span>
           </button>
           <button class="void-btn" data-suit="1">
-            <img src="assets/handdrawn/icons/ICO_03_void_tong.png" alt="筒" />
+            <img src="ICO_03_void_tong.png" alt="筒" />
             <span>缺筒</span><span class="rec-tag" id="rec-1"></span>
           </button>
           <button class="void-btn" data-suit="2">
-            <img src="assets/handdrawn/icons/ICO_03_void_tiao.png" alt="條" />
+            <img src="ICO_03_void_tiao.png" alt="條" />
             <span>缺條</span><span class="rec-tag" id="rec-2"></span>
           </button>
         </div>
@@ -305,13 +305,13 @@
 
 <!-- Portrait Rotate Overlay -->
 <div id="portrait-overlay">
-  <img src="assets/ui/UI_06_rotate_guide.svg" alt="請橫屏遊玩" />
+  <img src="UI_06_rotate_guide.svg" alt="請橫屏遊玩" />
   <button class="btn-force-rot" id="btn-force-landscape">強制橫屏渲染（鎖定方向時使用）</button>
 </div>
 
-<script src="js/engine.js"></script>
-<script src="js/ai.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/game.js"></script>
+<script src="engine.js"></script>
+<script src="ai.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
 </body>
 </html>
