@@ -241,9 +241,114 @@
     return Math.round((lo + Math.random() * (hi - lo)) / (speedMult || 1));
   }
 
+
+  // Smart discard advisor for the human player: returns { tile, reason, shanten, ukeire, isTing }
+  function suggestDiscard(player, state) {
+    const hand = player.hand;
+    const voidSuit = player.voidSuit;
+    const mode = state.mode || 'sichuan';
+
+    // 1. Void suit always first
+    if (voidSuit !== null && voidSuit !== undefined && voidSuit >= 0) {
+      const voidTiles = hand.filter(t => E.tileSuit(t) === voidSuit);
+      if (voidTiles.length > 0) {
+        voidTiles.sort((a, b) => Math.abs(E.tileRank(b) - 5) - Math.abs(E.tileRank(a) - 5));
+        return {
+          tile: voidTiles[0],
+          reason: `優先打出缺門（${E.SUIT_NAMES[voidSuit]}）`,
+          shanten: 9,
+          ukeire: 0,
+          isTing: false
+        };
+      }
+    }
+
+    const visible = state.getVisibleCounts(player.id);
+    const tried = new Set();
+    let best = null;
+
+    for (let i = 0; i < hand.length; i++) {
+      const t = hand[i];
+      if (tried.has(t)) continue;
+      tried.add(t);
+      const rem = hand.slice();
+      rem.splice(i, 1);
+
+      // Check immediate Ting first
+      const waits = E.getWaitingTiles(rem, player.melds, voidSuit, state.capMult || 32, mode);
+      if (waits.length > 0) {
+        let liveLeft = 0, maxFan = 0;
+        for (const w of waits) {
+          liveLeft += Math.max(0, 4 - visible[w.tile]);
+          if (w.fan > maxFan) maxFan = w.fan;
+        }
+        const safety = tileDangerScore(t, state, player.id);
+        const score = 10000 + liveLeft * 60 + maxFan * 18 + safety * 0.6;
+        if (!best || score > best.score) {
+          best = {
+            tile: t,
+            score,
+            shanten: 0,
+            ukeire: liveLeft,
+            isTing: true,
+            reason: liveLeft > 0
+              ? `打出後立即聽牌（共 ${liveLeft} 張活口，最高 ${maxFan} 番）`
+              : `打出後進入聽牌（可胡 ${waits.length} 種）`
+          };
+        }
+        continue;
+      }
+
+      const { shanten, ukeire } = calcUkeire(rem, player.melds.length, voidSuit, visible, mode);
+      const safety = tileDangerScore(t, state, player.id);
+      const score = -shanten * 1000 + ukeire * 12 + safety * 0.8;
+      if (!best || score > best.score) {
+        best = {
+          tile: t,
+          score,
+          shanten,
+          ukeire,
+          isTing: false,
+          reason: `最優理牌（有效進張 ${ukeire} 張，距聽牌 ${shanten} 步）`
+        };
+      }
+    }
+    return best || { tile: hand[hand.length - 1], reason: '建議打出此牌', shanten: 2, ukeire: 0, isTing: false };
+  }
+
+  // Gentle player-favorable draw assist (uses only real tiles within next 4 cards of wall)
+  function assistPlayerDraw(player, wall, mode) {
+    if (!wall || wall.length < 5) return;
+    if (Math.random() > 0.34) return;
+    const baseSh = calcShanten(player.hand, player.melds.length);
+    if (baseSh > 2) return;
+    const look = Math.min(4, wall.length);
+    let bestIdx = -1;
+    let bestRank = -1;
+    for (let i = 0; i < look; i++) {
+      const t = wall[i];
+      if (player.voidSuit !== null && player.voidSuit >= 0 && E.tileSuit(t) === player.voidSuit) continue;
+      const test = player.hand.concat([t]);
+      if (E.canHu(test, player.melds, player.voidSuit, mode)) {
+        bestIdx = i; bestRank = 100; break;
+      }
+      const shAfter = calcShanten(test, player.melds.length);
+      if (shAfter < baseSh && 50 > bestRank) {
+        bestIdx = i; bestRank = 50;
+      }
+    }
+    if (bestIdx > 0) {
+      const tmp = wall[0];
+      wall[0] = wall[bestIdx];
+      wall[bestIdx] = tmp;
+    }
+  }
+
   global.MahjongAI = {
     calcShanten,
     chooseDiscard,
+    suggestDiscard,
+    assistPlayerDraw,
     decidePeng,
     decideGang,
     thinkDelay

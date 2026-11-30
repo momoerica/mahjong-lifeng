@@ -548,3 +548,46 @@ body.force-landscape #app-shell {
   background: rgba(74, 59, 50, 0.85); color: var(--lf-cream);
   font-family: var(--lf-font); font-size: 14px; font-weight: 700; cursor: pointer;
 }
+
+
+/* ===================== SUGGESTED DISCARD HINT ===================== */
+.hud-icon-btn.hint-on {
+  width: auto; padding: 0 12px; gap: 4px;
+  background: #fdf3e7; border-color: var(--lf-gold); color: var(--lf-espresso);
+}
+.hud-icon-btn.hint-off {
+  width: auto; padding: 0 12px; gap: 4px; opacity: 0.65;
+}
+
+#hint-banner {
+  position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+  display: none; align-items: center; gap: 10px;
+  padding: 6px 14px; border-radius: 999px;
+  background: rgba(251, 247, 238, 0.96);
+  border: 1.5px solid var(--lf-gold);
+  box-shadow: 0 6px 18px rgba(45, 62, 52, 0.22);
+  font-size: 13px; font-weight: 700; color: var(--lf-espresso);
+  z-index: 38; white-space: nowrap;
+}
+#hint-banner.show { display: flex; }
+#hint-banner .hb-tile { color: var(--lf-terra); font-weight: 900; }
+#hint-banner .hb-btn {
+  padding: 3px 10px; border-radius: 999px; border: none;
+  background: var(--lf-terra); color: var(--lf-cream);
+  font-family: var(--lf-font); font-size: 12px; font-weight: 800; cursor: pointer;
+}
+#hint-banner .hb-btn:active { transform: scale(0.94); }
+
+.tile-hand.is-suggested {
+  filter: drop-shadow(0 0 8px rgba(232, 178, 74, 0.9));
+}
+.tile-suggest-badge {
+  position: absolute; top: 2px; right: 2px; z-index: 5;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--lf-gold); color: var(--lf-espresso);
+  border: 1.5px solid var(--lf-cream);
+  font-size: 11px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 5px rgba(45, 62, 52, 0.28);
+  pointer-events: none;
+}

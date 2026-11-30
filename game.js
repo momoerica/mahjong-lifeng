@@ -39,7 +39,8 @@
   ];
 
   let profile = loadProfile();
-  let cfg = { mode: 'sichuan', room: 'easy', swapThree: true, capMult: 32, speed: 1 };
+  let cfg = { mode: 'sichuan', room: 'easy', swapThree: true, capMult: 32, speed: 1, hintOn: true };
+  let currentHint = null;
   let state = null;
   let selectedIdx = -1;
   let swapSelected = [];
@@ -394,6 +395,7 @@
     }
     state.turn = seat;
     const p = state.players[seat];
+    if (seat === 0) AI.assistPlayerDraw(p, state.wall, state.mode);
     const drawn = state.wall.shift();
     p.hand.push(drawn);
     state.justDrew = true;
@@ -452,6 +454,8 @@
     state.isGangKai = false;
     if (seat === state.dealer) state.isFirstTurn = false;
     selectedIdx = -1;
+    currentHint = null;
+    hideHintBanner();
     hideTingBubble();
     renderActionBar([]);
     AudioMgr.play('discard', 0.9);
@@ -838,8 +842,46 @@
       }
     }
 
+    updateDiscardHint();
     renderHands();
     renderRivers();
+  }
+
+  function hideHintBanner() {
+    const el = document.getElementById('hint-banner');
+    if (el) el.classList.remove('show');
+  }
+
+  function updateDiscardHint() {
+    const banner = document.getElementById('hint-banner');
+    if (!banner) return;
+    const p0 = state && state.players[0];
+    const canDiscardNow = state && state.phase === 'PLAY_LOOP' && state.turn === 0 && !p0.hasWon && (p0.hand.length % 3 === 2);
+    if (!cfg.hintOn || !canDiscardNow) {
+      currentHint = null;
+      banner.classList.remove('show');
+      return;
+    }
+    const adv = AI.suggestDiscard(p0, {
+      mode: state.mode,
+      capMult: state.capMult,
+      wall: state.wall,
+      players: state.players,
+      getVisibleCounts
+    });
+    const idx = p0.hand.lastIndexOf(adv.tile);
+    currentHint = { idx, tile: adv.tile, reason: adv.reason };
+    banner.innerHTML = `<span>💡 建議打出 <span class="hb-tile">${E.tileLabel(adv.tile)}</span> · ${adv.reason}</span><button class="hb-btn" id="btn-hint-play">一鍵打出</button>`;
+    banner.classList.add('show');
+    const playBtn = document.getElementById('btn-hint-play');
+    if (playBtn) {
+      playBtn.onclick = (e) => {
+        e.stopPropagation();
+        if (currentHint && currentHint.idx >= 0 && state.phase === 'PLAY_LOOP' && state.turn === 0) {
+          executeDiscard(0, currentHint.idx);
+        }
+      };
+    }
   }
 
   function makeTileHTML(blankSrc, faceSrc, cls) {
@@ -874,16 +916,19 @@
     for (let i = 0; i < p0.hand.length; i++) {
       const t = p0.hand[i];
       const isVoid = (p0.voidSuit !== null && E.tileSuit(t) === p0.voidSuit);
+      const isSug = (currentHint && currentHint.idx === i);
       const cls = [
         'tile-hand',
         (showGap && i === p0.hand.length - 1) ? 'drawn-gap' : '',
         (state.phase === 'PLAY_LOOP' && selectedIdx === i) ? 'selected' : '',
         (state.phase === 'SWAP_THREE' && swapSelected.includes(i)) ? 'swap-selected' : '',
-        isVoid ? 'is-void' : ''
+        isVoid ? 'is-void' : '',
+        isSug ? 'is-suggested' : ''
       ].filter(Boolean).join(' ');
       html += `<div class="tile ${cls}" data-idx="${i}">
         <img class="t-blank" src="TILE_B01_hand_front.png" />
         <img class="t-face" src="${E.tileFacePath(t)}" />
+        ${isSug ? '<span class="tile-suggest-badge">薦</span>' : ''}
       </div>`;
     }
     html += '</div>';
@@ -1117,6 +1162,14 @@
     document.getElementById('lobby-btn-rules').addEventListener('click', showRulesModal);
     document.getElementById('lobby-btn-settings').addEventListener('click', () => openModal('modal-settings'));
 
+    document.getElementById('btn-hint').addEventListener('click', (e) => {
+      AudioMgr.play('click', 0.5);
+      cfg.hintOn = !cfg.hintOn;
+      e.currentTarget.classList.toggle('hint-on', cfg.hintOn);
+      e.currentTarget.classList.toggle('hint-off', !cfg.hintOn);
+      e.currentTarget.textContent = cfg.hintOn ? '💡 建議' : '建議關';
+      if (state) { updateDiscardHint(); renderHands(); }
+    });
     document.getElementById('btn-speed').addEventListener('click', (e) => {
       AudioMgr.play('click', 0.5);
       cfg.speed = cfg.speed === 1 ? 1.5 : 1;
