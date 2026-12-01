@@ -48,6 +48,10 @@
               <div class="m-title">廣東推倒胡</div>
               <div class="m-tag">136 張含字牌 · 買馬翻倍</div>
             </div>
+            <div class="mode-card" data-mode="paohuzi">
+              <div class="m-title">湖南跑胡子</div>
+              <div class="m-tag">80 張字牌 · 15胡息起胡</div>
+            </div>
           </div>
 
           <div class="section-label">選擇對局難度與底分</div>
@@ -102,6 +106,7 @@
       </div>
 
       <div class="hud-top-right">
+        <button class="hud-icon-btn" id="btn-chat" title="發送對話" style="width:auto;padding:0 10px;">💬 對話</button>
         <button class="hud-icon-btn hint-on" id="btn-hint" title="開關建議出牌">💡 建議</button>
         <button class="hud-icon-btn" id="btn-speed" title="切換倍速">1x</button>
         <button class="hud-icon-btn" id="btn-sound" title="靜音/開啟">
@@ -232,7 +237,94 @@
       <div class="action-bar" id="action-bar"></div>
 
       <!-- FX Layer -->
+      <div class="chat-menu" id="mj-chat-menu"></div>
       <div id="fx-layer"></div>
+    </section>
+
+
+    <!-- ==================== PAOHUZI (字牌) TABLE SCREEN ==================== -->
+    <section id="screen-phz" class="screen">
+      <div class="hud-top-left">
+        <div class="hud-pill">餘 <span id="phz-wall">19</span> 張</div>
+        <div class="hud-pill">目前 <span id="phz-my-huxi">0</span> 胡</div>
+        <div class="hud-pill" id="phz-round">湖南跑胡子 · 第 1 局</div>
+      </div>
+
+      <div class="hud-top-right">
+        <button class="hud-icon-btn" id="phz-btn-chat" title="發送對話" style="width:auto;padding:0 10px;">💬 對話</button>
+        <button class="hud-icon-btn hint-on" id="phz-btn-hint" title="開關建議出牌">💡 建議</button>
+        <button class="hud-icon-btn" id="phz-btn-speed" title="切換倍速">1x</button>
+        <button class="hud-icon-btn" id="phz-btn-sound" title="靜音/開啟">
+          <img src="ICO_04_sound.png" alt="音效" />
+        </button>
+        <button class="hud-icon-btn" id="phz-btn-settings" title="設置">
+          <img src="ICO_04_settings.png" alt="設置" />
+        </button>
+        <button class="hud-icon-btn" id="phz-btn-menu" title="規則">
+          <img src="ICO_04_menu.png" alt="菜單" />
+        </button>
+      </div>
+
+      <!-- 3 Player Cards -->
+      <div class="phz-pcard seat-0" id="phz-pcard-0">
+        <div class="pc-avt-wrap">
+          <img class="pc-avt" src="AVT_01_01_shiba.png" alt="你" />
+          <img class="pc-dealer" src="ICO_02_dealer.png" alt="莊" />
+        </div>
+        <div class="pc-meta">
+          <div class="pc-name">阿柴（你）</div>
+          <div class="pc-chips"><img src="ICO_01_coin.png" /><span id="phz-pchips-0">5,000</span></div>
+        </div>
+        <span class="phz-huxi-badge" id="phz-phuxi-0">0胡</span>
+      </div>
+
+      <div class="phz-pcard seat-1" id="phz-pcard-1">
+        <div class="pc-avt-wrap">
+          <img class="pc-avt" src="AVT_01_02_cat.png" alt="下家" />
+          <img class="pc-dealer" src="ICO_02_dealer.png" alt="莊" />
+        </div>
+        <div class="pc-meta">
+          <div class="pc-name">橘貓</div>
+          <div class="pc-chips"><img src="ICO_01_coin.png" /><span id="phz-pchips-1">5,000</span></div>
+        </div>
+        <span class="phz-huxi-badge" id="phz-phuxi-1">0胡</span>
+      </div>
+
+      <div class="phz-pcard seat-2" id="phz-pcard-2">
+        <div class="pc-avt-wrap">
+          <img class="pc-avt" src="AVT_01_03_girl.png" alt="上家" />
+          <img class="pc-dealer" src="ICO_02_dealer.png" alt="莊" />
+        </div>
+        <div class="pc-meta">
+          <div class="pc-name">小雅</div>
+          <div class="pc-chips"><img src="ICO_01_coin.png" /><span id="phz-pchips-2">5,000</span></div>
+        </div>
+        <span class="phz-huxi-badge" id="phz-phuxi-2">0胡</span>
+      </div>
+
+      <!-- Meld & Discard Zones -->
+      <div class="phz-melds-0" id="phz-melds-0"></div>
+      <div class="phz-melds-1" id="phz-melds-1"></div>
+      <div class="phz-melds-2" id="phz-melds-2"></div>
+
+      <div class="phz-river-0" id="phz-river-0"></div>
+      <div class="phz-river-1" id="phz-river-1"></div>
+      <div class="phz-river-2" id="phz-river-2"></div>
+
+      <!-- Center Active Card Showcase -->
+      <div id="phz-center-card"></div>
+
+      <!-- 10-Column Stacked Hand Area -->
+      <div class="phz-hand-area" id="phz-hand-0"></div>
+
+      <!-- Advice, Ting, Chi/Bi Picker, Hurry Toast, Action Bar, FX -->
+      <div id="phz-hint-banner"></div>
+      <div id="phz-hurry-toast">⏰ 快一點哦，大家都在等你出牌～</div>
+      <div id="phz-ting-bubble"></div>
+      <div id="phz-chi-picker"></div>
+      <div class="action-bar" id="phz-action-bar"></div>
+      <div class="chat-menu" id="phz-chat-menu"></div>
+      <div id="phz-fx-layer"></div>
     </section>
 
     <!-- ==================== MODALS ==================== -->
@@ -321,6 +413,8 @@
 <script src="engine.js"></script>
 <script src="ai.js"></script>
 <script src="audio.js"></script>
+<script src="phz_engine.js"></script>
+<script src="phz_game.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

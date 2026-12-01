@@ -93,7 +93,8 @@
     if (!waitingForHuman) return;
     idleTimer = setTimeout(() => {
       if (!state || state.phase !== 'PLAY_LOOP') return;
-      AudioMgr.speak('hurry');
+      const hs = 1 + Math.floor(Math.random() * 3);
+      showChatBubble(hs, AudioMgr.pickChatLine('hurry', hs), true);
       const toast = document.getElementById('hurry-toast');
       if (toast) {
         toast.classList.add('show');
@@ -148,6 +149,8 @@
 
     const m = getModeInfo(cfg.mode);
     document.getElementById('opt-swap-wrap').style.display = m.allowSwapThree ? 'flex' : 'none';
+    const capEl = document.getElementById('opt-cap');
+    if (capEl && capEl.parentElement) capEl.parentElement.style.display = (cfg.mode === 'paohuzi') ? 'none' : 'flex';
     document.querySelectorAll('.mode-card').forEach(c => c.classList.toggle('selected', c.dataset.mode === cfg.mode));
   }
 
@@ -196,6 +199,11 @@
   // ===================== GAME STATE CREATION =====================
   function startNewRound() {
     clearTimeout(aiTimer);
+    if (cfg.mode === 'paohuzi' && window.PhzGame) {
+      state = null;
+      window.PhzGame.startNewRound(profile.phzNextDealer);
+      return;
+    }
     clearIdleTimer();
     AudioMgr.unlock();
     if (profile.coins < 100) {
@@ -266,6 +274,8 @@
     saveGameState();
     renderAll();
 
+    const greetSeat = 1 + Math.floor(Math.random() * 3);
+    setTimeout(() => showChatBubble(greetSeat, AudioMgr.pickChatLine('start', greetSeat)), 450);
     if (state.phase === 'SWAP_THREE') showSwapBanner();
     else if (state.phase === 'CHOOSE_VOID') showVoidBanner();
     else {
@@ -285,7 +295,9 @@
       AudioMgr.unlock();
       showScreen('screen-game');
       renderAll();
-      if (state.phase === 'SWAP_THREE') showSwapBanner();
+      const greetSeat = 1 + Math.floor(Math.random() * 3);
+    setTimeout(() => showChatBubble(greetSeat, AudioMgr.pickChatLine('start', greetSeat)), 450);
+    if (state.phase === 'SWAP_THREE') showSwapBanner();
       else if (state.phase === 'CHOOSE_VOID') showVoidBanner();
       else if (state.phase === 'PLAY_LOOP') {
         if (state.pendingPlayerActions) renderActionBar(state.pendingPlayerActions);
@@ -503,6 +515,9 @@
     renderActionBar([]);
     AudioMgr.play('discard', 0.9);
     AudioMgr.speakTile(tile, seat);
+    if (seat > 0 && Math.random() < 0.14) {
+      setTimeout(() => showChatBubble(seat, AudioMgr.pickChatLine('chatter', seat), false), 420);
+    }
     AudioMgr.vibrate(14);
     saveGameState();
     renderAll();
@@ -617,7 +632,8 @@
     state.pendingPlayerActions = null;
 
     AudioMgr.play('peng');
-    AudioMgr.speak('peng', seat);
+    if (seat > 0 && Math.random() < 0.45) showChatBubble(seat, AudioMgr.pickChatLine('action', seat));
+    else AudioMgr.speak('peng', seat);
     showStamp(seat, 'peng');
     saveGameState();
     renderAll();
@@ -754,6 +770,7 @@
 
     AudioMgr.play('hu');
     AudioMgr.speak(isZimo ? 'zimo' : 'hu', seat);
+    setTimeout(() => showChatBubble(seat, AudioMgr.pickChatLine('win', seat)), 520);
     showStamp(seat, isZimo ? 'zimo' : 'hu');
     spawnCelebrationParticles();
     state.pendingPlayerActions = null;
@@ -1150,6 +1167,31 @@
   }
 
   // ===================== FX STAMPS & PARTICLES =====================
+
+  const MJ_CHAT_POS = [
+    { left: '34px',  bottom: '205px' },
+    { right: '32px', top: '165px' },
+    { left: '345px', top: '86px' },
+    { left: '32px',  top: '165px' }
+  ];
+
+  function showChatBubble(seat, text, speakIt = true) {
+    if (!text) return;
+    const layer = document.getElementById('fx-layer');
+    if (!layer) return;
+    const old = layer.querySelector(`.chat-bubble[data-seat="${seat}"]`);
+    if (old) old.remove();
+    const div = document.createElement('div');
+    div.className = 'chat-bubble';
+    div.dataset.seat = String(seat);
+    div.textContent = text;
+    const pos = MJ_CHAT_POS[seat] || MJ_CHAT_POS[0];
+    Object.assign(div.style, pos);
+    layer.appendChild(div);
+    if (speakIt) AudioMgr.speakChat(text, seat);
+    setTimeout(() => div.remove(), 2950);
+  }
+
   function showStamp(seat, kind) {
     const layer = document.getElementById('fx-layer');
     const img = document.createElement('img');
@@ -1244,6 +1286,23 @@
     document.getElementById('lobby-btn-rules').addEventListener('click', showRulesModal);
     document.getElementById('lobby-btn-settings').addEventListener('click', () => openModal('modal-settings'));
 
+    const mjMenu = document.getElementById('mj-chat-menu');
+    AudioMgr.getPlayerPresets().forEach(txt => {
+      const b = document.createElement('button');
+      b.textContent = txt;
+      b.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        mjMenu.classList.remove('show');
+        showChatBubble(0, txt, true);
+      });
+      mjMenu.appendChild(b);
+    });
+    document.getElementById('btn-chat').addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      AudioMgr.play('click', 0.5);
+      mjMenu.classList.toggle('show');
+    });
+    document.getElementById('screen-game').addEventListener('click', () => mjMenu.classList.remove('show'));
     document.getElementById('btn-hint').addEventListener('click', (e) => {
       AudioMgr.play('click', 0.5);
       cfg.hintOn = !cfg.hintOn;
@@ -1303,6 +1362,7 @@
     });
     document.getElementById('btn-exit-lobby').addEventListener('click', () => {
       clearTimeout(aiTimer);
+      if (window.PhzGame) window.PhzGame.stop();
     clearIdleTimer();
       closeModal('modal-settings');
       refreshLobby();
@@ -1315,6 +1375,18 @@
     });
   }
 
+  if (window.PhzGame) {
+    window.PhzGame.init({
+      getCfg: () => cfg,
+      getProfile: () => profile,
+      saveProfile,
+      showScreen,
+      openModal,
+      closeModal,
+      refreshLobby,
+      showRulesModal
+    });
+  }
   fitStage();
   bindEvents();
   refreshLobby();

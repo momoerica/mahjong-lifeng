@@ -5,10 +5,50 @@
 (function (global) {
   'use strict';
 
+
+  const CHAT_LINES = {
+    start: {
+      1: ['喵～今天手氣不錯，大家手下留情呀！', '剛曬完太陽來搓兩把，贏了請吃小魚乾！'],
+      2: ['來來來，茶剛泡好，邊喝邊打最放鬆～', '今天感覺牌路很順，大家加油喔！'],
+      3: ['老規矩，穩紮穩打，大家開心最重要。', '來囉，看看這局誰先聽牌！']
+    },
+    action: {
+      1: ['這張剛好湊一對，先收下囉！', '嘿嘿，這下可被我抓到了！'],
+      2: ['謝謝這張牌呀，剛剛好用得上～', '這步走得不錯吧！'],
+      3: ['好牌不等人，這組我拿下了！', '穩住節奏，慢慢做大牌！']
+    },
+    chatter: {
+      1: ['喵嗚～這張牌該不會在等我吧？', '打慢一點沒關係，我在旁邊打個盹～'],
+      2: ['哎呀，差一點點就湊成好牌了呢！', '這牌面好精彩，大家都有備而來呀～'],
+      3: ['嗯…這張牌打出去要小心點才行。', '看這牌河，這局競爭很激烈喔！']
+    },
+    win: {
+      0: ['耶！這把胡牌真爽快！', '手氣來了擋都擋不住～'],
+      1: ['喵哈哈！這把算我的啦，承讓承讓！', '贏了贏了，今晚加餐小魚乾！'],
+      2: ['哇，剛剛好湊齊胡牌啦，好開心！', '謝謝大家承讓，下一局繼續呀～'],
+      3: ['薑還是老的辣，這局我先收下了！', '哈哈，算準了這張牌！']
+    },
+    hurry: {
+      1: ['喵嗚～快一點啦，我的小魚乾都快涼了！', '輪到你出牌囉，快一點嘛！'],
+      2: ['快一點哦，大家都在等你出牌呢～', '想太久會錯過好運氣喔，快出吧！'],
+      3: ['年輕人想這麼久，是不是在憋大牌呀？快一點囉！']
+    },
+    playerPresets: [
+      '今天手氣真不錯！',
+      '這牌好難選呀，讓我思考一下～',
+      '快一點哦，等著接招呢！',
+      '承讓承讓，大家打得真好！'
+    ]
+  };
+
   const VOICE_LINES = {
     peng:  ['碰！'],
     chi:   ['吃！'],
     gang:  ['槓！'],
+    ti:    ['提！'],
+    pao:   ['跑！'],
+    wei:   ['偎！'],
+    chouwei: ['臭偎！'],
     hu:    ['胡啦！'],
     zimo:  ['自摸！'],
     hurry: ['快一點哦！', '快一點啦，輪到你出牌囉！']
@@ -151,6 +191,30 @@
       const text = tileSpokenText(tile);
       if (!text) return;
       this._speakText(text, seat, 1.05);
+    }
+
+    pickChatLine(category, seat = 1) {
+      const cat = CHAT_LINES[category];
+      if (!cat) return '';
+      const arr = cat[seat] || cat[1] || [];
+      return arr.length ? arr[Math.floor(Math.random() * arr.length)] : '';
+    }
+
+    getPlayerPresets() {
+      return CHAT_LINES.playerPresets.slice();
+    }
+
+    speakChat(text, seat = 0) {
+      if (!text) return;
+      this._speakText(text, seat, 1.0);
+    }
+
+    speakPhzCard(typeId, seat = 0) {
+      const small = ['', '小一', '小二', '小三', '小四', '小五', '小六', '小七', '小八', '小九', '小十'];
+      const big   = ['', '大壹', '大貳', '大參', '大肆', '大伍', '大陸', '大柒', '大捌', '大玖', '大拾'];
+      const text = typeId <= 10 ? small[typeId] : big[typeId - 10];
+      if (!text) return;
+      this._speakText(text, seat, 1.06);
     }
 
     vibrate(ms = 18) {
