@@ -236,7 +236,7 @@
   }
 
   function thinkDelay(difficulty, speedMult) {
-    const ranges = { easy: [180, 320], medium: [220, 380], hard: [260, 440] };
+    const ranges = { easy: [320, 460], medium: [360, 520], hard: [400, 580] };
     const [lo, hi] = ranges[difficulty] || [500, 800];
     return Math.round((lo + Math.random() * (hi - lo)) / (speedMult || 1));
   }

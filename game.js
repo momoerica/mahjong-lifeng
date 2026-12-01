@@ -45,6 +45,8 @@
   let selectedIdx = -1;
   let swapSelected = [];
   let aiTimer = null;
+  let idleTimer = null;
+  let hurryHideTimer = null;
   let dragStartY = null;
 
   function loadProfile() {
@@ -74,6 +76,46 @@
   function getModeInfo(modeId) {
     return E.MODE_META[modeId || cfg.mode] || E.MODE_META.sichuan;
   }
+
+  function clearIdleTimer() {
+    clearTimeout(idleTimer);
+    idleTimer = null;
+    clearTimeout(hurryHideTimer);
+    const toast = document.getElementById('hurry-toast');
+    if (toast) toast.classList.remove('show');
+  }
+
+  function startIdleTimer() {
+    clearIdleTimer();
+    if (!state || state.phase !== 'PLAY_LOOP') return;
+    const p0 = state.players[0];
+    const waitingForHuman = (!p0.hasWon) && (state.turn === 0 || (state.pendingPlayerActions && state.pendingPlayerActions.length > 0));
+    if (!waitingForHuman) return;
+    idleTimer = setTimeout(() => {
+      if (!state || state.phase !== 'PLAY_LOOP') return;
+      AudioMgr.speak('hurry');
+      const toast = document.getElementById('hurry-toast');
+      if (toast) {
+        toast.classList.add('show');
+        clearTimeout(hurryHideTimer);
+        hurryHideTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+      }
+      // Repeat reminder if still waiting another 30s
+      startIdleTimer();
+    }, 30000);
+  }
+
+  // Find valid Chi sequence pairs for QQ Mahjong from upstream discard
+  function findChiOption(hand, tile) {
+    if (tile >= 27) return null;
+    const r = E.tileRank(tile);
+    const has = (t) => hand.includes(t);
+    if (r >= 3 && has(tile - 2) && has(tile - 1)) return [tile - 2, tile - 1];
+    if (r >= 2 && r <= 8 && has(tile - 1) && has(tile + 1)) return [tile - 1, tile + 1];
+    if (r <= 7 && has(tile + 1) && has(tile + 2)) return [tile + 1, tile + 2];
+    return null;
+  }
+
 
   // ===================== STAGE SCALING =====================
   function fitStage() {
@@ -154,6 +196,7 @@
   // ===================== GAME STATE CREATION =====================
   function startNewRound() {
     clearTimeout(aiTimer);
+    clearIdleTimer();
     AudioMgr.unlock();
     if (profile.coins < 100) {
       profile.coins += 2000;
@@ -404,8 +447,8 @@
     saveGameState();
     renderAll();
 
-    if (seat === 0) checkPlayerSelfActions();
-    else scheduleAITurn();
+    if (seat === 0) { checkPlayerSelfActions(); startIdleTimer(); }
+    else { clearIdleTimer(); scheduleAITurn(); }
   }
 
   function getSelfGangOptions(player) {
@@ -459,6 +502,7 @@
     hideTingBubble();
     renderActionBar([]);
     AudioMgr.play('discard', 0.9);
+    AudioMgr.speakTile(tile, seat);
     AudioMgr.vibrate(14);
     saveGameState();
     renderAll();
@@ -489,6 +533,10 @@
     if (huSeats.includes(0)) playerOpts.push({ type: 'hu', label: '胡', tile, fromSeat, primary: true });
     if (gangSeat === 0) playerOpts.push({ type: 'minggang', label: '槓', tile, fromSeat, primary: playerOpts.length === 0 });
     if (pengSeat === 0) playerOpts.push({ type: 'peng', label: '碰', tile, fromSeat, primary: playerOpts.length === 0 });
+    if (state.mode === 'qq' && fromSeat === 3 && !state.players[0].hasWon) {
+      const chiPair = findChiOption(state.players[0].hand, tile);
+      if (chiPair) playerOpts.push({ type: 'chi', label: '吃', tile, fromSeat, chiPair, primary: playerOpts.length === 0 });
+    }
 
     if (playerOpts.length > 0) {
       playerOpts.push({
@@ -499,6 +547,7 @@
       });
       state.pendingPlayerActions = playerOpts;
       renderActionBar(playerOpts);
+      startIdleTimer();
       return;
     }
 
@@ -529,10 +578,31 @@
     }
 
     const nextS = nextActiveSeat(fromSeat);
-    aiTimer = setTimeout(() => startTurnDraw(nextS), Math.round(130 / cfg.speed));
+    aiTimer = setTimeout(() => startTurnDraw(nextS), Math.round(280 / cfg.speed));
   }
 
   // ===================== ACTIONS: PENG / GANG / HU =====================
+  function executeChi(seat, tile, fromSeat, pair) {
+    const p = state.players[seat];
+    state.players[fromSeat].river.pop();
+    for (const pt of pair) {
+      const idx = p.hand.indexOf(pt);
+      if (idx >= 0) p.hand.splice(idx, 1);
+    }
+    const seq = [pair[0], pair[1], tile].sort((a, b) => a - b);
+    p.melds.push({ type: 'chi', tile: seq[0], tiles: seq, from: fromSeat });
+    state.turn = seat;
+    state.justDrew = false;
+    state.lastDiscard = null;
+    state.pendingPlayerActions = null;
+
+    AudioMgr.play('peng');
+    AudioMgr.speak('chi', seat);
+    saveGameState();
+    renderAll();
+    if (seat === 0) startIdleTimer();
+  }
+
   function executePeng(seat, tile, fromSeat) {
     const p = state.players[seat];
     state.players[fromSeat].river.pop();
@@ -547,11 +617,13 @@
     state.pendingPlayerActions = null;
 
     AudioMgr.play('peng');
+    AudioMgr.speak('peng', seat);
     showStamp(seat, 'peng');
     saveGameState();
     renderAll();
 
     if (seat !== 0) scheduleAITurn();
+    else startIdleTimer();
   }
 
   function executeMingGang(seat, tile, fromSeat) {
@@ -572,6 +644,7 @@
     showFloatScore(fromSeat, -pay);
 
     AudioMgr.play('gang');
+    AudioMgr.speak('gang', seat);
     showStamp(seat, 'gang');
     state.isGangKai = true;
     state.lastDiscard = null;
@@ -613,6 +686,7 @@
     syncProfileCoins();
 
     AudioMgr.play('gang');
+    AudioMgr.speak('gang', seat);
     showStamp(seat, 'gang');
     state.isGangKai = true;
     state.pendingPlayerActions = null;
@@ -679,6 +753,7 @@
     state.ledger.push(`${p.name} ${isZimo ? '自摸' : '胡牌'}【${labelStr}】（${ev ? ev.fan : 0}番 +${totalGain}）`);
 
     AudioMgr.play('hu');
+    AudioMgr.speak(isZimo ? 'zimo' : 'hu', seat);
     showStamp(seat, isZimo ? 'zimo' : 'hu');
     spawnCelebrationParticles();
     state.pendingPlayerActions = null;
@@ -693,6 +768,7 @@
 
   function scheduleAITurn() {
     clearTimeout(aiTimer);
+    clearIdleTimer();
     if (!state || state.phase !== 'PLAY_LOOP') return;
     const seat = state.turn;
     const p = state.players[seat];
@@ -742,6 +818,7 @@
   // ===================== END OF ROUND SETTLEMENT =====================
   function finishRound() {
     clearTimeout(aiTimer);
+    clearIdleTimer();
     if (!state || state.phase === 'SETTLE') return;
 
     const modeInfo = getModeInfo(state.mode);
@@ -896,13 +973,15 @@
     if (p0.melds.length > 0) {
       html += '<div class="melds-group">';
       for (const m of p0.melds) {
-        const cnt = m.type === 'peng' ? 3 : 4;
+        const seqTiles = (m.type === 'chi' && m.tiles) ? m.tiles : null;
+        const cnt = seqTiles ? seqTiles.length : (m.type === 'peng' ? 3 : 4);
         html += '<div class="meld-set">';
         for (let k = 0; k < cnt; k++) {
           const isHidden = (m.type === 'angang' && k < 3);
+          const faceTile = seqTiles ? seqTiles[k] : m.tile;
           html += makeTileHTML(
             isHidden ? 'TILE_B04_back.png' : 'TILE_B02_river_flat.png',
-            isHidden ? '' : E.tileFacePath(m.tile),
+            isHidden ? '' : E.tileFacePath(faceTile),
             'tile-meld'
           );
         }
@@ -1041,6 +1120,7 @@
   }
 
   function handlePlayerAction(act) {
+    clearIdleTimer();
     AudioMgr.play('click', 0.7);
     renderActionBar([]);
     state.pendingPlayerActions = null;
@@ -1062,6 +1142,8 @@
       executeMingGang(0, act.tile, act.fromSeat);
     } else if (act.type === 'peng') {
       executePeng(0, act.tile, act.fromSeat);
+    } else if (act.type === 'chi') {
+      executeChi(0, act.tile, act.fromSeat, act.chiPair);
     } else if (act.type === 'pass_resp') {
       resolveAIResponses(act.fromSeat, act.tile, act.otherHuSeats || [], act.otherGang || -1, act.otherPeng || -1);
     }
@@ -1181,6 +1263,7 @@
       e.currentTarget.style.opacity = on ? '1' : '0.45';
       document.getElementById('chk-bgm').checked = on;
       document.getElementById('chk-sfx').checked = on;
+      document.getElementById('chk-voice').checked = on;
     });
     document.getElementById('btn-settings').addEventListener('click', () => openModal('modal-settings'));
     document.getElementById('btn-menu').addEventListener('click', showRulesModal);
@@ -1205,6 +1288,7 @@
     });
     document.getElementById('chk-bgm').addEventListener('change', e => AudioMgr.setBgm(e.target.checked));
     document.getElementById('chk-sfx').addEventListener('change', e => AudioMgr.setSfx(e.target.checked));
+    document.getElementById('chk-voice').addEventListener('change', e => AudioMgr.setVoice(e.target.checked));
     document.getElementById('chk-vib').addEventListener('change', e => AudioMgr.setVibrate(e.target.checked));
 
     document.getElementById('btn-next-round').addEventListener('click', startNewRound);
@@ -1219,6 +1303,7 @@
     });
     document.getElementById('btn-exit-lobby').addEventListener('click', () => {
       clearTimeout(aiTimer);
+    clearIdleTimer();
       closeModal('modal-settings');
       refreshLobby();
       showScreen('screen-lobby');
