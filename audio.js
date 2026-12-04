@@ -1,6 +1,6 @@
 /**
  * 《麗風麻將》音頻與四家角色人聲報牌管理模組
- * 支援：素雅古箏循環配樂、搓牌音效、四家不同聲線報牌（一萬～九條/東南西北中發白）及碰/吃/槓/胡/自摸/快一點配音
+ * 支援：輕柔鋼琴循環配樂、搓牌音效、四家不同聲線報牌（一萬～九條/東南西北中發白）及碰/吃/槓/胡/自摸/快一點配音
  */
 (function (global) {
   'use strict';
@@ -107,9 +107,9 @@
         });
       }
 
-      this.bgm = new Audio('BGM_01_table_loop.wav');
+      this.bgm = new Audio('BGM_02_piano_loop.wav');
       this.bgm.loop = true;
-      this.bgm.volume = 0.18;
+      this.bgm.volume = 0.32;
       this.bgm.preload = 'auto';
 
       this._initVoices();
@@ -223,21 +223,70 @@
       }
     }
 
-    setSfx(on) { this.sfxEnabled = !!on; }
-    setVoice(on) { this.voiceEnabled = !!on; }
+    _markToggles(ids, off) {
+      if (typeof document === 'undefined') return;
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle('is-off', off);
+        el.setAttribute('aria-pressed', off ? 'false' : 'true');
+      });
+    }
+
+    _syncUi() {
+      if (typeof document === 'undefined') return;
+      this._markToggles(['lobby-btn-music', 'btn-music', 'phz-btn-music'], !this.bgmEnabled);
+      const soundOn = this.sfxEnabled && this.voiceEnabled;
+      this._markToggles(['lobby-btn-sound', 'btn-sound', 'phz-btn-sound'], !soundOn);
+      const bgm = document.getElementById('chk-bgm');
+      const sound = document.getElementById('chk-sound');
+      if (bgm) bgm.checked = this.bgmEnabled;
+      if (sound) sound.checked = soundOn;
+    }
+
+    _stopVoice() {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+
+    setSfx(on) {
+      this.sfxEnabled = !!on;
+      this._syncUi();
+    }
+    setVoice(on) {
+      this.voiceEnabled = !!on;
+      if (!this.voiceEnabled) this._stopVoice();
+      this._syncUi();
+    }
+    setSound(on) {
+      const enabled = !!on;
+      this.sfxEnabled = enabled;
+      this.voiceEnabled = enabled;
+      if (!enabled) this._stopVoice();
+      this._syncUi();
+    }
     setBgm(on) {
       this.bgmEnabled = !!on;
-      if (!this.bgm) return;
-      if (this.bgmEnabled && this.unlocked) this.bgm.play().catch(() => {});
-      else this.bgm.pause();
+      if (this.bgm) {
+        if (this.bgmEnabled) {
+          if (!this.unlocked) this.unlock();
+          else this.bgm.play().catch(() => {});
+        } else {
+          this.bgm.pause();
+        }
+      }
+      this._syncUi();
     }
     setVibrate(on) { this.vibrateEnabled = !!on; }
-    toggleMuteAll() {
-      const next = !(this.sfxEnabled || this.bgmEnabled || this.voiceEnabled);
-      this.setSfx(next);
+    toggleMusic() {
+      const next = !this.bgmEnabled;
+      if (next) this.unlock();
       this.setBgm(next);
-      this.setVoice(next);
-      return next;
+      return this.bgmEnabled;
+    }
+    toggleSound() {
+      this.setSound(!(this.sfxEnabled && this.voiceEnabled));
+      return this.sfxEnabled && this.voiceEnabled;
     }
   }
 

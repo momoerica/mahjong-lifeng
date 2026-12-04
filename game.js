@@ -1285,6 +1285,8 @@
     });
     document.getElementById('lobby-btn-rules').addEventListener('click', showRulesModal);
     document.getElementById('lobby-btn-settings').addEventListener('click', () => openModal('modal-settings'));
+    document.getElementById('lobby-btn-music').addEventListener('click', () => AudioMgr.toggleMusic());
+    document.getElementById('lobby-btn-sound').addEventListener('click', () => AudioMgr.toggleSound());
 
     const mjMenu = document.getElementById('mj-chat-menu');
     AudioMgr.getPlayerPresets().forEach(txt => {
@@ -1317,13 +1319,8 @@
       e.currentTarget.textContent = cfg.speed + 'x';
       e.currentTarget.classList.toggle('speed-fast', cfg.speed > 1);
     });
-    document.getElementById('btn-sound').addEventListener('click', (e) => {
-      const on = AudioMgr.toggleMuteAll();
-      e.currentTarget.style.opacity = on ? '1' : '0.45';
-      document.getElementById('chk-bgm').checked = on;
-      document.getElementById('chk-sfx').checked = on;
-      document.getElementById('chk-voice').checked = on;
-    });
+    document.getElementById('btn-music').addEventListener('click', () => AudioMgr.toggleMusic());
+    document.getElementById('btn-sound').addEventListener('click', () => AudioMgr.toggleSound());
     document.getElementById('btn-settings').addEventListener('click', () => openModal('modal-settings'));
     document.getElementById('btn-menu').addEventListener('click', showRulesModal);
 
@@ -1346,8 +1343,7 @@
       b.addEventListener('click', () => closeModal(b.dataset.close));
     });
     document.getElementById('chk-bgm').addEventListener('change', e => AudioMgr.setBgm(e.target.checked));
-    document.getElementById('chk-sfx').addEventListener('change', e => AudioMgr.setSfx(e.target.checked));
-    document.getElementById('chk-voice').addEventListener('change', e => AudioMgr.setVoice(e.target.checked));
+    document.getElementById('chk-sound').addEventListener('change', e => AudioMgr.setSound(e.target.checked));
     document.getElementById('chk-vib').addEventListener('change', e => AudioMgr.setVibrate(e.target.checked));
 
     document.getElementById('btn-next-round').addEventListener('click', startNewRound);

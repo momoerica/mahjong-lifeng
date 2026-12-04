@@ -220,6 +220,14 @@ body.force-landscape #app-shell {
 .hud-icon-btn:active { transform: scale(0.92); }
 .hud-icon-btn img { width: 26px; height: 26px; object-fit: contain; }
 .hud-icon-btn.speed-fast { background: var(--lf-terra); color: var(--lf-cream); border-color: transparent; }
+.hud-icon-btn.audio-toggle {
+  width: auto; min-width: 52px; padding: 0 10px; letter-spacing: 0.06em;
+}
+.hud-icon-btn.audio-toggle.is-off {
+  opacity: 0.42;
+  text-decoration: line-through;
+  background: rgba(251, 247, 238, 0.55);
+}
 
 /* Player Info Cards (4 seats: 0=Bottom, 1=Right, 2=Top, 3=Left) */
 .player-card {

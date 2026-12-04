@@ -24,6 +24,8 @@
           </div>
         </div>
         <div style="display:flex;gap:10px;">
+          <button class="hud-icon-btn audio-toggle" id="lobby-btn-music" title="背景音樂" aria-pressed="true">音樂</button>
+          <button class="hud-icon-btn audio-toggle" id="lobby-btn-sound" title="遊戲聲音" aria-pressed="true">聲音</button>
           <button class="hud-icon-btn" id="lobby-btn-rules" title="規則說明">規則</button>
           <button class="hud-icon-btn" id="lobby-btn-settings" title="設置">
             <img src="ICO_04_settings.png" alt="設置" />
@@ -109,9 +111,8 @@
         <button class="hud-icon-btn" id="btn-chat" title="發送對話" style="width:auto;padding:0 10px;">💬 對話</button>
         <button class="hud-icon-btn hint-on" id="btn-hint" title="開關建議出牌">💡 建議</button>
         <button class="hud-icon-btn" id="btn-speed" title="切換倍速">1x</button>
-        <button class="hud-icon-btn" id="btn-sound" title="靜音/開啟">
-          <img src="ICO_04_sound.png" alt="音效" />
-        </button>
+        <button class="hud-icon-btn audio-toggle" id="btn-music" title="背景音樂" aria-pressed="true">音樂</button>
+        <button class="hud-icon-btn audio-toggle" id="btn-sound" title="遊戲聲音" aria-pressed="true">聲音</button>
         <button class="hud-icon-btn" id="btn-settings" title="設置">
           <img src="ICO_04_settings.png" alt="設置" />
         </button>
@@ -254,9 +255,8 @@
         <button class="hud-icon-btn" id="phz-btn-chat" title="發送對話" style="width:auto;padding:0 10px;">💬 對話</button>
         <button class="hud-icon-btn hint-on" id="phz-btn-hint" title="開關建議出牌">💡 建議</button>
         <button class="hud-icon-btn" id="phz-btn-speed" title="切換倍速">1x</button>
-        <button class="hud-icon-btn" id="phz-btn-sound" title="靜音/開啟">
-          <img src="ICO_04_sound.png" alt="音效" />
-        </button>
+        <button class="hud-icon-btn audio-toggle" id="phz-btn-music" title="背景音樂" aria-pressed="true">音樂</button>
+        <button class="hud-icon-btn audio-toggle" id="phz-btn-sound" title="遊戲聲音" aria-pressed="true">聲音</button>
         <button class="hud-icon-btn" id="phz-btn-settings" title="設置">
           <img src="ICO_04_settings.png" alt="設置" />
         </button>
@@ -353,16 +353,12 @@
         </div>
         <div class="lf-modal-body">
           <div class="setting-row">
-            <span>牌桌背景音樂 (BGM)</span>
+            <span>背景音樂</span>
             <input type="checkbox" id="chk-bgm" checked />
           </div>
           <div class="setting-row">
-            <span>搓牌與觸控音效 (SFX)</span>
-            <input type="checkbox" id="chk-sfx" checked />
-          </div>
-          <div class="setting-row">
-            <span>人聲配音（碰 / 吃 / 胡 / 催促）</span>
-            <input type="checkbox" id="chk-voice" checked />
+            <span>遊戲聲音（音效與人聲）</span>
+            <input type="checkbox" id="chk-sound" checked />
           </div>
           <div class="setting-row">
             <span>觸控輕震動反饋</span>

@@ -1064,13 +1064,8 @@
       e.currentTarget.textContent = cfg.speed + 'x';
       e.currentTarget.classList.toggle('speed-fast', cfg.speed > 1);
     });
-    document.getElementById('phz-btn-sound').addEventListener('click', (e) => {
-      const on = AudioMgr.toggleMuteAll();
-      e.currentTarget.style.opacity = on ? '1' : '0.45';
-      document.getElementById('chk-bgm').checked = on;
-      document.getElementById('chk-sfx').checked = on;
-      document.getElementById('chk-voice').checked = on;
-    });
+    document.getElementById('phz-btn-music').addEventListener('click', () => AudioMgr.toggleMusic());
+    document.getElementById('phz-btn-sound').addEventListener('click', () => AudioMgr.toggleSound());
     document.getElementById('phz-btn-settings').addEventListener('click', () => hostApi.openModal('modal-settings'));
     document.getElementById('phz-btn-menu').addEventListener('click', () => hostApi.showRulesModal());
   }
